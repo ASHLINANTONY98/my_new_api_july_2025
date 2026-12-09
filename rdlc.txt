@@ -1,0 +1,3294 @@
+﻿$(window).load(function () {
+    view_record();
+});
+function exit() {
+    window.location = "../Index/Index.aspx";
+}
+function view_record() {
+   // alert("hi");
+    var data = 1;
+    $.ajax({
+        type: "POST",
+        contentType: "application/json; charset=utf-8",
+        url: "employee_short_penalty_rpt.aspx/view_dtls",
+        data: "{ input: '" + data + "' }",
+        dataType: "json",
+        success: function (Result) {
+            //alert(Result);
+            d1 = Result.d.length;
+
+            $("#tbl_d").show();
+            $("#tbl_delrec").show();
+            $("#tbl_delrec tbody").empty();
+            //  var zone = $("[id*=txt_session]").val();
+
+
+            for (var i = 0; i <= Result.d.length; i++) {
+
+                if (Result.d.length > 0) {
+                    if ($("#tbl_delrec tr").length == 0) {
+
+                        if (Result.d.length > 0) {
+                            $("#tbl_delrec tbody").append('<tr style="background-color: #def;color:black"><th class="text-center">PENALTY ENTER DATE</th><th class="text-center">TRANSFER ID</th><th class="text-center">PENALTY AMOUNT</th></tr>');
+                            $("#tbl_delrec tbody").append(
+                                ' <tr><td>' + Result.d[i].penalty_dt + '</td>' +
+                                '<td>' + Result.d[i].trans_id + '</td>' +
+                                '<td>' + Result.d[i].pnlt_amt + '</td>' +
+                                + '</tr>'
+                            );
+
+                        } else {
+                            $("#tbl_delrec tbody").empty();
+                            $("#apprvButton").hide();
+                            $("#lbl_hid").show();
+                            alert("No records found");
+                        }
+                    }
+                    else if ($("#tbl_delrec tr").length != 0) {
+                        $("#tbl_delrec tbody").append(
+                            ' <tr><td>' + Result.d[i].penalty_dt + '</td>' +
+                            '<td>' + Result.d[i].trans_id + '</td>' +
+                            '<td>' + Result.d[i].pnlt_amt + '</td>' +
+
+                            + '</tr>'
+                        );
+                    }
+                }
+                else {
+                    $("#lbl_hid").show();
+                    $("#apprvButton").hide();
+                    alert("No records found..!!");
+                }
+            }
+
+        },
+        error: function (Result) {
+        }
+    });
+}is short_pnlty.js
+and
+﻿$(window).load(function () {
+    view_record();
+});
+function exit() {
+    window.location = "../Index/Index.aspx";
+}
+function view_record() {
+   // alert("hi");
+    var data = 1;
+    $.ajax({
+        type: "POST",
+        contentType: "application/json; charset=utf-8",
+        url: "authorized_signatory_penaty_rpt.aspx/view_dtls",
+        data: "{ input: '" + data + "' }",
+        dataType: "json",
+        success: function (Result) {
+            //alert(Result);
+            d1 = Result.d.length;
+
+            $("#tbl_d").show();
+            $("#tbl_delrec").show();
+            $("#tbl_delrec tbody").empty();
+            //  var zone = $("[id*=txt_session]").val();
+
+
+            for (var i = 0; i <= Result.d.length; i++) {
+
+                if (Result.d.length > 0) {
+                    if ($("#tbl_delrec tr").length == 0) {
+
+                        if (Result.d.length > 0) {
+                            $("#tbl_delrec tbody").append('<tr style="background-color: #def;color:black"><th class="text-center">PENALTY ENTER DATE</th><th class="text-center">TRANSFER ID</th><th class="text-center">PENALTY AMOUNT</th></tr>');
+                            $("#tbl_delrec tbody").append(
+                                ' <tr><td>' + Result.d[i].penalty_dt + '</td>' +
+                                '<td>' + Result.d[i].trans_id + '</td>' +
+                                '<td>' + Result.d[i].pnlt_amt + '</td>' +
+                                + '</tr>'
+                            );
+
+                        } else {
+                            $("#tbl_delrec tbody").empty();
+                            $("#apprvButton").hide();
+                            $("#lbl_hid").show();
+                            alert("No records found");
+                        }
+                    }
+                    else if ($("#tbl_delrec tr").length != 0) {
+                        $("#tbl_delrec tbody").append(
+                            ' <tr><td>' + Result.d[i].penalty_dt + '</td>' +
+                            '<td>' + Result.d[i].trans_id + '</td>' +
+                            '<td>' + Result.d[i].pnlt_amt + '</td>' +
+
+                            + '</tr>'
+                        );
+                    }
+                }
+                else {
+                    $("#lbl_hid").show();
+                    $("#apprvButton").hide();
+                    alert("No records found..!!");
+                }
+            }
+
+        },
+        error: function (Result) {
+        }
+    });
+} is authrozed_plty.js and <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <Body>
+    <ReportItems>
+      <Tablix Name="Tablix3">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn>
+              <Width>2.99389cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.85278cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.97625cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow>
+              <Height>0.6cm</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox25">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Employee Name</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox25</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox27">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Employee Code</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox27</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox29">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Branch Name</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox29</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox31">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Branch ID</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox31</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox33">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Post Name</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox33</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox35">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Designation</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox35</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox37">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Join Date</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox37</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox39">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Resign Date</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox39</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
+              <Height>0.6cm</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="emp_name">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!emp_name.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>emp_name</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="emp_code">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!emp_code.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>emp_code</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="BRANCH_NAME">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!BRANCH_NAME.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>BRANCH_NAME</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="branch_id">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!branch_id.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>branch_id</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="post_name">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!post_name.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>post_name</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="designation">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!designation.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>designation</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="join_dt">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!join_dt.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>join_dt</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="discont_dt">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!discont_dt.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>discont_dt</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+          </TablixMembers>
+        </TablixColumnHierarchy>
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <KeepWithGroup>After</KeepWithGroup>
+            </TablixMember>
+            <TablixMember>
+              <Group Name="Details" />
+            </TablixMember>
+          </TablixMembers>
+        </TablixRowHierarchy>
+        <DataSetName>cust_dtls</DataSetName>
+        <Top>2.58092cm</Top>
+        <Left>6.96009cm</Left>
+        <Height>1.2cm</Height>
+        <Width>21.32292cm</Width>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Tablix>
+      <Textbox Name="Textbox41">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>REPORT</Value>
+                <Style>
+                  <FontSize>18pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <TextDecoration>Underline</TextDecoration>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style />
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox41</rd:DefaultName>
+        <Top>0.7112cm</Top>
+        <Left>16.85078cm</Left>
+        <Height>0.93514cm</Height>
+        <Width>3.01153cm</Width>
+        <ZIndex>1</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Image Name="Image3">
+        <Source>Embedded</Source>
+        <Value>logo</Value>
+        <Sizing>FitProportional</Sizing>
+        <Top>0.28in</Top>
+        <Left>0.2242in</Left>
+        <Height>0.54167in</Height>
+        <Width>2.03125in</Width>
+        <ZIndex>2</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Image>
+      <Textbox Name="Textbox42">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>Date &amp; Time :</Value>
+                <Style>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style />
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox42</rd:DefaultName>
+        <Top>1.04634cm</Top>
+        <Left>31.20509cm</Left>
+        <Height>0.6cm</Height>
+        <Width>2.5cm</Width>
+        <ZIndex>3</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox43">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=Globals!ExecutionTime</Value>
+                <Style />
+              </TextRun>
+            </TextRuns>
+            <Style />
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox43</rd:DefaultName>
+        <Top>1.04634cm</Top>
+        <Left>33.70509cm</Left>
+        <Height>0.6cm</Height>
+        <Width>2.5cm</Width>
+        <ZIndex>4</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Tablix Name="Tablix9">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.97625cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow>
+              <Height>0.6cm</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox74">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>SL No</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox74</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox76">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Branch ID</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox76</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox78">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Branch Name</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox78</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox80">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Docket No</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox80</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox82">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Customer ID</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox82</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox84">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Customer Name</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox84</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox86">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Disposition Name</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox86</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox88">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Sub Disposition Name</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox88</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox90">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Registration Date</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox90</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox92">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Closing Date</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox92</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox96">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Resolve TAT</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox96</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox94">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Employee Post</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox94</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox98">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Work Period From</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox98</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox100">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Work Period To</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox100</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
+              <Height>0.6cm</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="SL_No">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!SL_No.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>SL_No</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="branch_id1">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!branch_id.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>branch_id1</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="BRANCH_NAME1">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!BRANCH_NAME.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>BRANCH_NAME1</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="docket_no">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!docket_no.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>docket_no</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Customerid">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!Customerid.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Customerid</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="customer_name">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!customer_name.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>customer_name</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="dispositionname">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!dispositionname.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>dispositionname</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="subdispositionname">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!subdispositionname.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>subdispositionname</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="registration_date">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!registration_date.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>registration_date</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="closing_date">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!closing_date.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>closing_date</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Resolve_TAT">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!Resolve_TAT.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Resolve_TAT</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Employee_post">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!Employee_post.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Employee_post</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Work_peroid_From">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!Work_peroid_From.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Work_peroid_From</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Work_peroid_To">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!Work_peroid_To.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Work_peroid_To</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+          </TablixMembers>
+        </TablixColumnHierarchy>
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <KeepWithGroup>After</KeepWithGroup>
+            </TablixMember>
+            <TablixMember>
+              <Group Name="Details1" />
+            </TablixMember>
+          </TablixMembers>
+        </TablixRowHierarchy>
+        <DataSetName>Cust_cmp_dtls</DataSetName>
+        <Top>5.26203cm</Top>
+        <Left>0.72884cm</Left>
+        <Height>1.2cm</Height>
+        <Width>35.47625cm</Width>
+        <ZIndex>5</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Tablix>
+      <Textbox Name="Textbox102">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>Customer Complaints Resolution Details</Value>
+                <Style>
+                  <FontStyle>Normal</FontStyle>
+                  <FontFamily>Times New Roman</FontFamily>
+                  <FontSize>12pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <TextDecoration>None</TextDecoration>
+                  <Color>#000000</Color>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox102</rd:DefaultName>
+        <Top>4.62676cm</Top>
+        <Left>0.72884cm</Left>
+        <Height>0.6cm</Height>
+        <Width>35.47625cm</Width>
+        <ZIndex>6</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+    </ReportItems>
+    <Height>3.06981in</Height>
+    <Style>
+      <Border>
+        <Style>None</Style>
+      </Border>
+    </Style>
+  </Body>
+  <Width>14.83731in</Width>
+  <Page>
+    <PageHeight>8in</PageHeight>
+    <PageWidth>15.5in</PageWidth>
+    <InteractiveHeight>8in</InteractiveHeight>
+    <InteractiveWidth>15.5in</InteractiveWidth>
+    <LeftMargin>0.2in</LeftMargin>
+    <RightMargin>0.2in</RightMargin>
+    <TopMargin>0.2in</TopMargin>
+    <BottomMargin>0.2in</BottomMargin>
+    <ColumnSpacing>0.13cm</ColumnSpacing>
+    <Style />
+  </Page>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="cust_dtls">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>8b26e515-930a-49fc-a4b7-532520f51fc4</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="cust_dtls">
+      <Query>
+        <DataSourceName>cust_dtls</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="emp_name">
+          <DataField>emp_name</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="emp_code">
+          <DataField>emp_code</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="BRANCH_NAME">
+          <DataField>BRANCH_NAME</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="branch_id">
+          <DataField>branch_id</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="post_name">
+          <DataField>post_name</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="designation">
+          <DataField>designation</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="join_dt">
+          <DataField>join_dt</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="discont_dt">
+          <DataField>discont_dt</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>cust_dtls</rd:DataSetName>
+        <rd:SchemaPath>D:\HRMS PROJECT 30-OCT-2023\Ma_AppSuite\App_Code\cust_dtls.xsd</rd:SchemaPath>
+        <rd:TableName>Emp_dtls</rd:TableName>
+        <rd:TableAdapterFillMethod />
+        <rd:TableAdapterGetDataMethod />
+        <rd:TableAdapterName />
+      </rd:DataSetInfo>
+    </DataSet>
+    <DataSet Name="Cust_cmp_dtls">
+      <Query>
+        <DataSourceName>cust_dtls</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="SL_No">
+          <DataField>SL_No</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="branch_id">
+          <DataField>branch_id</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="BRANCH_NAME">
+          <DataField>BRANCH_NAME</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="docket_no">
+          <DataField>docket_no</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Customerid">
+          <DataField>Customerid</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="customer_name">
+          <DataField>customer_name</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="dispositionname">
+          <DataField>dispositionname</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="subdispositionname">
+          <DataField>subdispositionname</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="registration_date">
+          <DataField>registration_date</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="closing_date">
+          <DataField>closing_date</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Resolve_TAT">
+          <DataField>Resolve_TAT</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Employee_post">
+          <DataField>Employee_post</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Work_peroid_From">
+          <DataField>Work_peroid_From</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Work_peroid_To">
+          <DataField>Work_peroid_To</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>cust_dtls</rd:DataSetName>
+        <rd:SchemaPath>D:\HRMS PROJECT 30-OCT-2023\Ma_AppSuite\App_Code\cust_dtls.xsd</rd:SchemaPath>
+        <rd:TableName>Cust_cmp_dtls</rd:TableName>
+        <rd:TableAdapterFillMethod />
+        <rd:TableAdapterGetDataMethod />
+        <rd:TableAdapterName />
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
+  <EmbeddedImages>
+    <EmbeddedImage Name="logo">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>iVBORw0KGgoAAAANSUhEUgAAAaMAAAB4CAMAAABoxW2eAAAB1FBMVEXtHCT/3gD///8AAADsAAD/5gDvPyTsACX/4AD/4gD/4wDsAAv/yQ/tEyT5wK3sABPzcB3tDh3zblX/5DPwUC7uKRz/1gn5qxXtJyX72dP6uhH1ixz4pBT2fR3yWSD7zb7849v+8+zvQzf85+j5v7XzaCL2oZH0jI784+Pzc2j0g2zxYUv1kYDuMx/uNi/xW1T3nRbwSSP9zg3yeXz6sxHvQUapq63Ly8vs7OzYKy7g4OB5RDOFhYXQ0NCdnqD6zM0SHhVzc3O8vLxcYmUkJCQ3NzdHSEnm5udvcHJdXl+0tbeQkJDyYSP3lBj0eBz1ih09Pj8fICL4sqpPUFIAAwAAAA/3n4bKMzMOEyKbi0AUFRdoQzGVOyr1jHjOLzD5uqaFGRRSJBrGQzkPISVaGAmrSD2IOTA+DgC2GyCTChPwUT7wWVx8NywYMCgiGRD0e2NCJiOaTTy4OTXybGj2oppOOCkAHhooGgxHQjagLRxjPSopQUKAOyFyHxgaAADvOgDuNz4sDgBJBACwnj7IsjYtKRpdVTLgxjBZVkWSgSHqzi+Celc9NhZ3aA6zoUliVQ0mHwAyOEx3azq5oyqPgD8eIS62oBoAACKEd0NHQzFbUB2UgQBvgI/rAAAgAElEQVR4nO2dj3/bxpXgyRmRBCgiNO2IomRLlhzLTRxTllQHgLEAEkKkSAKyTZpWbDGNvE2atOdt0ts26Xq3e7ft2YkTbZNuk2276f6zNz+BGQCUqR/O6m75Pq1DAIP59Z15782bIZXJTuSUy7nMf3UNJvI8mTA6/TJhdPplwuj0y4TR6ZcJo9MvE0anXyaMTr9MGJ1+mTA6/TIGI0VREp8m8j3K8xgpqrr/7BxD82w/W1RffJ0mIsuBjBQ1t//kq9//6c9FclXd+uwPXz4tFieT6fuVgxgp57794o+2bsNvshiLsg+bjv7H
+B//+7ABISiSpd0ckH+P2kTI4ztORhSsHv3+o2j3nJpGDGKlPd2C7bYDmY8JIfQK7wAFd+K/F0ZWqlrhUhaLCmxty+cpGMq2QS1ZswoEpR9zmpeZyuaKqjPc0m5alVPsN6fWSEntf6MCNZDvkDKJClJGddLCuK34HPcsBTbiP3yr+B/SADxrw2WibVLxT4HI+TKXeCG+u58TUSrVGb5+RW6FeoLdvC6lzNOkdeXwU6zTlYnoGoWS2b81neYXU+djT2uKt+Sp/qrCna1ErlQ1a+Datz+3Y64X69vn5anLgKlX2fEGek9mV8M1bUSdFVZY76XmMdqEN/AGE3+aKxWLuc2halt9q7Y+e3cXzhQwVbTusdHFB4zcXpeLVGzV6v7YR72KavBT1Uy6PMymcl7pCnecZxzKYzcREK9TOlHIKe6uWfLoyz54qJVK4zKhOUq3Q2i8UUnJfnE3Y6eIabbeWlxV/9gzvD2FwFsNcY500ipFK66fst1rAhhB+/mR3d/fJv22aXXTxJWtL2vSOGGW08Dnt3rTib7PUYodkBUYr0fRIZ3SH5RybX0lGpCPXaHZJRuTpLfr0KIzI+4tVWb8o1W1euxviE4GRlg+VnbI+qpPSGeWePaVNVr584GFGTJrdPoTDp6RARd2Nq9msxKgwz01sVcukFq9U61pqtTijjBY1Lo2RUuUN09alyqQyQqkukLdTGSGhVI7ICL2xLVtFpcSL0c5IzY4YZQol3kmlenonZUcwegJ3vsWzQM1+vQPj8m/P8CMl+/nO43MJSCKjW0XeYSMYhSiQzKtpD7SaIk9GmREydGEGs1IG6YyQ8lQOYFQgqvXIjDKFFalzkW3mxdZLQk9JjJ7bSemMik8xiq+LSu7ZNxRRr2O7bmOzSS52vvsaqTn1mz9Znc+rCRUs6LoV9jB3p5BefG47qtf5VEaopziTNEY5obELYjU4o9AM8+m2IDJKPD1TPAwjwWngOk2yirl61LwLQvNERjzL
+rDKqk1IZqc82HRcptd1zu3/BfAIHALNtWaYJgGe3MKbHz7Kfb5lWjy2cRjDK08GjVBfTh4g4nLV1EXfEKBqBKYyUqjCIa1IGlFFhNodFnV9b59Yb9yIruDBPnhZLFxZZHqSwcRnVqzkmpbU8YyTWTpzkmuh3ioxQLrSTsuuHmEfKue9cYALLH3yOJlHfN4ERDFrIDvV7XdcB7QBD+uybHcPswf6DJ6MZcf2lbORHMLoVVRV1mDDSBCVYWMiNZFS8IGYgKjvO6AIzncUqH/u4GM6IGTslfErM37iMaqH+UoobtIe1bQFF5M3i3KojGNVYJ2VFoM9jpH4Bt0BgtK0t5B64mElvYCNV53sNu9Uc6gAtkLD7gNayaCrBp7IvwxjRPqD6i42nWrx4Nr+0fE1sf5wRMxJpjJTqCmlrnrVsJCPSjbQXif6PMUJPc3SqkxofnhHKkb6jrUfKTqHcNFq7wh2h4YwRbTddIamz6Z00gtE3EOqgjWdO0wF6s2sbrq/76P+u5+rdVs8AOmI0tLxOG2zC3TRGGqkEWyFR06lRICKjEh1Na3SaibpKZKSxJUQKI+o3FZgiE+1yghGatLTn76Qx4gUWFo7ISFFpXfPRPa7qLtAn62JEgXbPYi1qXpEsImqJTkpnpKhPHuwAH2HogvbW0PU83W04Qce1fc8JPKPRtwGyRHBgAefBZ09jq2vOiBZGnLIc6cL87XjxOa7W6dTThD4RGXEllmRUpN1eL7EOFtyOFEY3GPF0RvPHY5Qt1uPziE5NtCZgii1SxZzRAu4YtkIiqyNtcWU8RkgtPN3RPQQBWM2OaxhGF1KHbrjVCUzXD1oIHp5lg53Pn8UDIJwR0cVE+StZUu5KnJGSzdPJlmN6YiUaaRIjLU8CAElGFL62yOaTOFRTGFFlot1+IYyYOdEWoyVplmrPhdwsyzoxjxZIlxSon1InlUsM5BGMUEfvf4YRObDhe3pLXh35rqFv9UwLQYK7uUTgjjMi
+bSYdSh3/wtpCrPjQ9Soyv08rxRnlmS4nEyTBSJ0PLQwdqoLbkcKIhjTS7VE2d5vmcOdojBTmOWtnwltskqM6MX+iJuCjjG6TVtIakU7SLjCzMAYjRf0O9h2zGSDl1o0vYVuB58EOsUlPkmFExmiFNIqskJgXMR9nlKVuT21DYf6d2P2k9to6bSd1mJOMaBwIrUnUNT5mRzBSlFwpw4ZEil+n5DYyUfqxfe8N7nvnsgvs/XA1p2SpP1NDubPRESq7kFGJKZJwdTS/MD6jXTRfwNbAN9xElAGZKeTitQIcxhsmg6ucUXZRoyaUBq1QN8cYKVXSbBxU5LoqHzqunFGVTRDcN3FG3G9CKw+lSjOoh9YgZIRjwcVctnQrQ+cqcSyi9RF5Wt1Yq1GbUZ8/zDzaXmGyXmCuey0aJKwINDHVG7ToxcQ8opEsNMFYTKumjsOoiDdClP3HyP3WW67uNlMYwWbg233LasKdJyR2IgZ1OSOmPOZVpZQn1jAXU7XcPuCRq7JFbqh7OKMNHhBA/necEWs6ie7zgEU4VBkj7cwtJHfObOd5bIkEaVkHarfjT4k5GTvOoIXCXtciv4CpOtIklTaizoP4IaPsGZyodkNVqrS9uTEYFf/1i2+f7eeewKFj9m1f76chgjBwje4AoDn2eF9Vi9l9wWsOGVFde16lLihaHsQYsRUJGfrc870djkLOiIW8tO2qEmfE4kB1uihlyfhM5LEgjUZqeC+yzQ4e4Ig/pQbtqPE6LTMr+Jx16tXhrmGNKJzn4VPOSCVrcA110izrpDEY5VrIqf79V4+Rw+C2DGNrBCNo63rLMSHcefr06y//8N3XUWtCRiVaWpFWsDAbY6Rs0KFMllDKBtUGea6rQkZqlWohbbYYY6Rk2XoPYwlDGRsxRjFhOxgjYqqFM/TYxlEYaVphXdiAYGvawkIxGzo3YTwoZKSQeqC5TSOaSPc+n5Hy9I9t0PY72BoNOwGyOF1/mACEyPV8v9ch
+G0vwQW+z9UWUZ8goR/Uxc5AL2Rgj7icw7cDMKnfDQkbcHdBqcV3H9s+YlVYWoijCSEYaWtMftH90Rzny/lFt/cys6OSqtwVPk+8jcb8z0nVV0qb6RpGulDbGYKQ+2dmyTYDWRsDbMvQO7JtOchK5Omw2kB40UbqOZZnAvpfGaJuukOjqKK/IjHi1a1UVS5GZj5BgyIgHZAtrMiMeTymwDNgKdZHZxpR9WK1Qn+VPk/uwWqF2QTnkPizdhCeSn5eWIcyfydRVWrtbkt8ZMeKdtEFtdnUMRsUvH9hts4EjDPaW6wx6g7a9FSN0DwYALWqNoO+1WzCw2obhweigUMiouEZVLLHsaG1YlBmxdev2PJXZOm0rW3JEjLipQT76usSIr1tZBrzXmb6R7RE+cbB+5kZ4NFC2R/g8w/ptNA3C3bax497ZGwvMX8xIO61sM0hbKZG6ldgQZLo8YkQ9i8J5MsKQD1gcwx59pYN2BzsF5iDQAxjoDUsn9sdyNruOQ0Lergtsu+m6AxsM4BA5F2g+RYHVkBE9aaCt3KKLsxgjHh6vcWFdyo5gCIy401dYkBhxvykjZ4D0lchIWzlPZO1GaUMVrAXz686kPg0ZCZHBEWtYRVUvMINZuyCej6GLo0TzZlWZER2A2jZpDO6k5zJSzv01cNoA9KBnNm3fRmh8s9MEZqBbbeDo7WDLAG4AGqYLXaMxQAZpCEzXGsAnSUZsutdJqAA5XxIjJRttf4nCwzkSI7aJXKDrKcYot56eAduOifaP8AqoqKrSoQ95fRR/erg4Q46feincEM6GpTp+3GuIGLFFYo2ujkrKGIz2WxD+adAZQsca6pbd8zYbQO+DtgOAZQAT2R4HuB3PRRNoy200QQCbCNAO3rNNMmIL7QzrbIkRC3CmtIKaVZER8gfEAOt55nulIgqdkGQsSJRkLEgUHk4XDlwpfOKlxIKYscHLY55d8UI6o4xWjTMStj/zxewYuk459/TJ17t/QKsj
+C+m5ATR9y2k1CSMAPPwPYtQDQcMbukbQwvGgj7/6anf36xR7FGkj2jZZ190e1Qg6UmVG2VoEhDEKzwMlMzg+IzZphK1Tnh07fCQxUlgkEFWXWTSx52WhtRcYqbFOGsMeIQVbzO3/CTOy3V5T7wycoM8YmQ5l1PJ8ZIEC3W6aiNE3WaQvhENcESNhqxi7xCIjhfqcwkI9XEfW6YlYkZFIm7eS90JKBuSd4zFa56G28IXzkvqTY6pKlfoNODxMb7DzQMnmsdWcwCjyP3Hm4zAiJRBGQ89pQKBboMPnEQAGZWR2bXcYOC6ZR/8Zyy5ipCjhYMLhd5ERiwNl8ouCsHYRSy0zis6pcUaMvyZlwMwWcTuOxYht7xZuhbFFtkTmC5xY3Dt0IpnfxhwibV2sHas/2YyPGIkntnAnjc2ohRnZbgfauu0bfWDqpoMxmb5DGBmOM+zY3RaOBv1n+h5fFAQlrcEBEYERD69dqEaSpas+ui0pMwr975ARiwNpa2IGC8IWznEYIUXKw+1FckJeZbuR4WnaGCOFxt0yfEOcNbx2Q6wd907leZRVowOCG4dh9B00zKFhdKBnD4A7dJHL7RnIHFkBHHR6gd/yBohigP26nfj2hMAoPBxLtygiRmGcuyp8VYBFT2jLY4wQEw6JMGL7Z1q+pAoZ8P0FbLqPx4i5alpmrYS6d2N+mxkcfvA3ceakyl1/euooHCyRcDcC7yKJjMJOIsHKcRmp576BrtnruA1og8Dx8SJ2aLfdNtk/R7jAwLBbbjBooLXszoi9cswoNEhE/QiMWBgndniT2Si65RVjFAUGhG1DtK6Q1vY8IoFX88diJAxurEzXM/yK55bY4+MWk1Bkxwnl083IEdF4mdI8Ck974naPx0hV9r/9PY4zbBpubxh0u+YmDdJ5XodsVAzMwLP6Tc9r4jgD3N2XT6ILjCJde0NiFHam3EUq39BTk4yyOe42YEbcrY8RYCe5yBLpmIxCd0dwRqJAU8o+
+bGgxZ9XQeJWkjmERRRxEFhlF56yxrRvLr1OffvX4Lx2IvIVWEGxBF+i+N8Bohn26Z77lglbHhl3dh20DwmDns91zubT9o2hg08MyAqNS1JfJjiOVTTAK/W/CiK9qRxyvRkuk4zHCXz7JxEWLtuJTzm4xi6nlc3xLLy9rGH5WuF5SZEZszpKt9LHWR/hgqmEihWYObcsdQh+5dfZmFK1rdayGB4Kea2ziuHerbbXgg/8QtmMFRvzgj7ZNDieFjPh2yoJcEUWJzGqCUXjcETNimiU8q8yFuSJ4a/d4jNIgafUoddq5ILZIQs4g9wrlzBWFKjsSe48YZUNXB/fYOPMohyaLi+1OA3S6rt/AF7bnCRtHntHvurCjuy0fDHFiHBj/s7B/dAfvmdEvU6lr+LNGN1FQI/DnRTTp8uSTNhvrIdT1JDnyYBEj9ilsYnWRPkVaPpenH+MAkEtP7msog1mtkJaEM8qQpyMZoeJu4c0/zkcrFBaFc7S0KRIjNIlZ7Utk17Agf8kgS/wekgD7neQj/e4R7yRivRAj/PnA74gVd2EA3HZrOHTaeJmKlFnQ83RhX8KAentz4BqdHva8m5bbtnpNYR6ps2ewkEGkbJDPK6S26hq5uFNUSuTDmYX4eX60LqHpS4o6vxJPwm6duaDydLfjX0lUqrdZgSgDoegkgdJtVtAIRPgAW/bCynodf30vU8sv3imJew9rKeUXacNRC9l/Es0rseahB7fIp7VEXcJOkl+VGKnPoAMs0LaxS9fTjaDVb4NOJ2LU1e1GCwaeizTiFuyawDLB5h/Er7io9Jw7ayg9Ei8/YHeT305X2CkbJUysJJ+qB2VQDDOQik4hwNONFgVZ/9L8jRs35udLVbmslNrxm+h2btzmqcm6iL0XiewznPvrwHVdG7kJDmg1dL2Lt119LxhQhyHQW44+sD30f4BWTR0XJ37wdKTK+H9c8N6DiqPiB8J88RI7F/QEs/jLt18gH9uBtu+T77K0
+bN+wG75l+fi0net73Sa2Q3/5M/H1+ilf55vISUpsfZR7DJv/ruT2P0NrJKPZ8fygRQ6eBAAEeH3U7/q62+2bZG2k5p7+dSftJORETlTia9gnW8+w2/4EY/GRA+e5bncI7fZmgGZOv98wfH3QxD/SAD/Hy+Rz335xwLfMJ3IiEo8FqdSU5XZ3kAPuNAeBF5i663Vajcago/tGEPS7wBxA/tsn6sGWdyInIOcyuVQ59x1aDeHTDQ3XCDzds9uB73uu10PzC3+1Be6nvzeRk5dzmXyarP9o4Dfh0ADOJmx13MBt+A3dDppD28QLI+i5P3459cWJnLxsy9uFTCq/HBomdhYaFrACNG2a/V6/Dwd+GxjkmxQ66P089c2JnLy8nAgeIqn8EkHoNFs2wjTw2gC0Dc8zTAAsHTt3dqPfabff/zDt1YmcuKQzuv/WAADT9UELr4Ca3UD3DMNDa1tMqPWW0W4AgLy+Dyrfd3X/W0o6o70fDwzbM0HnJ5W9v5HPqfY/yLzXNE2rozfghxNG34eM0HU3P8XrIwPe17SaDAnPnZ93AP6u5Qffd2X/m0o6IyQf3tt0hsTirH7aMAaOiyaWpb//c/Lwx64//J/vncJZFG4n/P8kIxll3vto+PEe+fS3PdN3TN91HLD1SwJm7+P337mZjqgyLUlZvB2+IV1UxAshQfzmAVmw51Mz+fzUVFm6XZ6OSaLG5ZTy2W1ee96qivBMyAo/5aUmypvOpD8oZxIPyuXUPh3NqFL7kPoE2v+ABrDbbuBYdpNOnsp7oyZR5epLklyh+9eVs+jzw+vspUcP0dW7rJKVa+jimpzdKn714RvSzcov8E2exTS+OCskqMy8dpGcAly68kY5ul2+8lJM4pBWcYq3E80pv42rUBfqiOQRTVZ7SC/501/hpPRZ+WG8vItCMaK8zXb2y3fDWw+v/WompV9HM4rkb5Fp6vtAtxrwLTqPMpVROqV8BUiyNENvX8MXr7GXX8cXr8yw
+Ny6ji8szYiaVX5B3r5WTOb80Ra+m8MXVqEGV2uWwzOWrU+H9qVdATKYyslxaQjcvlmN3M1OY+HJdqGNYo8qjZXrJfsmp/AOclI6eqaV4eYAmWo0/mKul1XDuarx+YzG6+ZHgMvw8/ZffQjmI0bLECNwtR+2XGU3N0fpOpeT8Os0jxqhySeqCaFpOvToWo5fSGb0SY3SRvEyYHJrRXOz2xVRG6P5qvCpjMFr92Ttkl7yLVko/2zs5RsuXKmH7JUaVS2yczqTkfJHqqhij2kW52FALniyjZcro7otkBC7HaziOrtv7GH9BFgC0nv375/lytCfnQrk8mhF4OB22X2IUjlNJ2XH6NBOZ0TR9tnz5yhXaFcs8P8poTpDjMKKzOBwQKYymXyKFkFJfJR+XaCLCaFmox0OJ0RIWNjTfjXXyGIwq7w3x6VT83TH4zniMpmZCYbfTGC0TM5vC6CXWB2+mMaKdLDOaIa1buj5VLpevklQ/YK9SRkJ9pLmJ5VCMyKhZXR7NKEPKmP4hqcOUUCBhdHEmWRHCaLl+Ccl1OkEvxuo4zjy6j+ZRyyS/PjPmPErYvVRG4HI5k8Zolc963m4hZ0wGvyUxoh7JUp2OZAIptMivptZHkEMxwjWunOX1S2NE7/xQHCe0UYRRSvdRRriGlcoU7ZlfycnGmUcVbI8M/NOCv75ZeQ6kQzECeCIlGFGv7mE4bKWccffjtBKjGaJ8rjCvmnhQy5dYD5wcI+L/1XhbjsYopfyIES8o5tA+l1Flde9Hv36/jxl14L0WfOf+iLUrr92hGM1NpzAiXt3yDO6SJSGjyBu5UpYZUadueZXPqk/mrr3MXzxBRpcxF0SC1O+lF8Oo8hp+MbaGO5BRpbL6wU/g+0HbpfOo6Rib8Kcf7h0wmRijCpPwdpIRGYnI/4ozol7dQ+p/5+M5kzenY4z+Dkh6pCas1xmjciiJGo/N6C6uEWrCDOrU5bePxmg6WRGZEWn8sjymDmBUuXn/
+Hfh+wwFW0BlQXdf1gOkO4Ke/vJkZgYn25KPrTH7LbycZvUsmUi3BiHp1r1Gz8klZznmO6wKJERl8d5Pdn+GMroTy9qV4ivHnEebysFw5i7rx4rtHYrQUVeQaX8RIjDIzKfN+FKNKZe/Dn8KmbwJvgJy6gDKCsOeawOnA3334XvpkooyWufyQVTOF0RtkorxWScwjrEaW3qgQz2FuRs55bh3fXbpUkRiRDvskGYnLJNdHUlcSGZ8RtpOvThEil68eiZFYEf7FH5kRra/s2I1gdPODx7BnW8CxmwPgm/4mtkfdAA66QzgwANC78K0f3UxZz8bWsD8Yzei3ZPQvTccYUTaXpzNl4ghELg5lNPWQzpkko9dSx8xJMvotzqBOPl97sYwEFZ8ZuX/0N0itIW+7u9nwnaBrWoSRbfQtHXvgvaANLBs+vpl8c3xGb1CLc20qxoi0HmkzqvOulKWc52auEzs2/V/BaAZX+GwF//v6aWC0CYzO0PaBY7S7tukZSN91OyZ0DBN2DRt/rw/obx2PUZmsM5ZWZUaU3AyPXEbmkzGa/gQ/v5xkdO0Ae7QUytwbR2dERtMnZJ5PHc0eLQsVOQFG7ZZjGDqaS6bpOl4AtwLY04cOcG3HcuFmEzoHMHqbW0Ze8TRGlQrRZlfvioyoYzM3heVN/Pjlipjz3ExlhozC1QSjyB6JlpK2maziqST08yEY4eFx+Syp39EYXYzqEfouaYzG8b0RIyswdc/wvEZvQP6MARZyAqXlg26j7XQOYhT6umEHpzJ6RLr7osgojNVxuTst5ox8CBpUeCgykv26yvVH0Z7dSa6PprFHt4RdmitHZZTiaMmM6mP7dXgedT3LcrvI+NieZZqWg8Roty19MHSRN9HWjYMYJW6nMaL9QCSaR7EAduTZcUZsxSoyktdH5bvLl38xxa5OklE5v8xKvjp9REYp5cfWR/hqaUxGlt52O82GAUzH3fwI/u53/+env/sY/mbTxd9wQZ5E
+98B5lLidyijchAgZVcJYXSjcF+CM2EQSGLH9M25pqOZnVyfJaCZ0QK6/KEb0xYfj6jo7GAZmW9/8zaf//LO9vb2bqzf39u7/7B//6aPf6KZjDw+0R2MyinZiQkZXE4x4hUNGmSlONhavo6WWieabYztlJzqP2BYI8nPKL4jR9PjxOsTItF3scv/kg5qkQ7VK5b3/9b/tttWxToBRhYf5OSPq1b3JBYhDLGRU5iA5I0b2Ndy0So1MKm7GGKPoXG6ixpxRLEHaPGJ7+IhW5cj2KFETxgjdqFSomVuO+Z6jGG0hf8F+/9P7taSRq2T2/vkj3Wq7x2fEN+c4Ix6u4kI6mO2OR4wytTmZUWaaoF4+i17JU4P2umSP/kU44B537Oh5hnqUgL2YMo8qb9ByPzkyI/GkPXtAGeEavvyLy2wIyDUcxejX9+7d+/HIE3SVvZ/eg/8weg07NiM+kfh2rbxupZldno4uKCMeOA8ZcRW5fJHReyj7sqKcjTXqUmx3my0u0+YRPzhytnJERpL8HbOY8b3y5fx4+7A37yNZHYUIF3n//l7a2YZDMuJrXj6P5PhP5RK+XFqNcmZeHjs1IJwLkt3BpUujzzM8j9GrIxmVMxU60POZk2D0xghGicX4OPuwh5HDMmLdTRlRJnPRwZgyeUgDsyKjynXR9ybZiJCWHh1wLujojNDajAQ5Xpl6gYyWryZiw98nI5DGiD6hW/i05W9GlaR9Qo8CkZyX+PmIizFGmVoUhLr4SGCXOF/3PEavCIx4UG3mMq0jXS0jT/MIjBIHhq6nMXp4PRnSOmlGmUdnkSSV5CV8m0+QVXwRKkp88Yh8qryOP4s7PCQlyw7n/Dp/Kx9PmSlPv/vm3NLc3N1HU0LxNEtR4sfXarEUrAj6Ii/uEatjjRd7SXx6KZHvaqJ68WLCt8UaPppKO9V84owy4vbrqNuJi0riY/LhAVlQKU/PrNZn4qfA45Jas5QEUuLwIrz5nMqk30mtyIGV
+w3LyjCZy0jJhdPplwuj0y4TR6ZcJo9MvE0anXyaMTr8gRlMTOeXyL5l4jGIip04mjE6/TBidfpkwOv0yYXT6ZcLo9MuE0bHFxN+6B5bDr9utQE5AHpmuhb9TbEavGUgcMIZMGB1brCb+1+1E17acwG7i32eELmi2jOiuQf7KyjgFTBgdWwz88+cADvl1glHQYrOnb0uveWMWMGF0bHFhz8R/7QZ/bBi20UaMfBtptgb6BwthZAaWDnsucOyGTu4itJbVBqZte4EDDDswA/TAs5MFTBgdW7ZaUAdbQzQtmnBwDwaIkQ5t0IGNLUggEUYW9BuwbxtwqwsJB2OIv2+H34FQt2BnS7eRtYKNZAETRscWGGw1DWj3AhN1MJod7VYT2R4LbuG/J44TEEZtaIB+w2zAQO9h+4RS2o5hefjPGUHdg4021n4+TPEiJoyOKxa0kPkfgk7HQRgAZnQPfXDgVqPRJWotYmSbvT66a1NG2B/0SVIduHgydrutlGk0YXRscZFCG6AODtBk6iD3Gum6RhdaFppU1sDDKdATC11jRqAxtIBNdR22R/hvVgMb6qZntshf3DVSSpgwOq50BiYw0EwxoEV+HwExCkAPWi4xNwvXpv4AAABsSURBVFgCfBszGtrI6YP0J7KAcQ//TSlAftPed2Efe4ewm1bChNFxxcJ+AR7+hmk6uuW0AfqfaaD/6Ab1udv4W5DAMYGDklqeR02Oie9awPQ8Cz/SURZemjWaMDpNYqZaowmj0yRGMz009H8BF+sJWXvAvHwAAAAASUVORK5CYII=</ImageData>
+    </EmbeddedImage>
+  </EmbeddedImages>
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+  <rd:ReportID>795334e0-7216-45fb-8133-1fea76c24fd0</rd:ReportID>
+</Report> and <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <Body>
+    <ReportItems>
+      <Tablix Name="Tablix1">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn>
+              <Width>1.29745in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.40509in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.40509in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.40509in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.36342in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.32175in</Width>
+            </TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow>
+              <Height>0.4375in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox37">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Emp Code</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox37</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox38">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Emp Name</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox38</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox39">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Designation</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox39</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox40">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Departmnet</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox40</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox41">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Branch Name</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox41</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox42">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Joining Date</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox42</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
+              <Height>0.4375in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="emp_code">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!emp_code.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>emp_code</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="emp_name">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!emp_name.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>emp_name</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="designation">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!designation.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>designation</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="dep_name">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!dep_name.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>dep_name</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="branch_name">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!branch_name.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>branch_name</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="join_dt">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!join_dt.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>join_dt</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+          </TablixMembers>
+        </TablixColumnHierarchy>
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember />
+            <TablixMember />
+          </TablixMembers>
+        </TablixRowHierarchy>
+        <DataSetName>tb_empdtl</DataSetName>
+        <Top>2.1632in</Top>
+        <Left>0.98702in</Left>
+        <Height>0.875in</Height>
+        <Width>8.1979in</Width>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Tablix>
+      <Textbox Name="Textbox12">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>LEAVE REPORT </Value>
+                <Style>
+                  <FontSize>20pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <TextDecoration>Underline</TextDecoration>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox12</rd:DefaultName>
+        <Top>1.16667in</Top>
+        <Left>2.7782in</Left>
+        <Height>0.41667in</Height>
+        <Width>3.91719in</Width>
+        <ZIndex>1</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox34">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>Date &amp; Time :</Value>
+                <Style>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox34</rd:DefaultName>
+        <Top>0.42709in</Top>
+        <Left>6.41244in</Left>
+        <Height>0.25in</Height>
+        <Width>1.24239in</Width>
+        <ZIndex>2</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox57">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>=Globals!ExecutionTime</Value>
+                <Style />
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Left</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox57</rd:DefaultName>
+        <Top>0.42709in</Top>
+        <Left>7.71039in</Left>
+        <Height>0.25in</Height>
+        <Width>1.85482in</Width>
+        <ZIndex>3</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Image Name="Image3">
+        <Source>Embedded</Source>
+        <Value>logo</Value>
+        <Sizing>FitProportional</Sizing>
+        <Top>0.32292in</Top>
+        <Left>0.23371in</Left>
+        <Height>0.55556in</Height>
+        <Width>2.04514in</Width>
+        <ZIndex>4</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Image>
+      <Tablix Name="Tablix2">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn>
+              <Width>1.02452in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.54984in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.39956in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.19865in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.23883in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.78649in</Width>
+            </TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow>
+              <Height>0.39583in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox2">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Sl.no</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox2</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox4">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>From Date</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox4</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox6">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>To Date</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox6</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox8">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Leave Days</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox8</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox10">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Leave Type</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox10</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox13">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Leave Reason</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox13</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
+              <Height>0.39583in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="sl_no1">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!sl_no.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>sl_no1</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="from_date1">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!from_date.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>from_date1</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="to_date1">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!to_date.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>to_date1</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="leave_days1">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!leave_days.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>leave_days1</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="leave_type">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!leave_type.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>leave_type</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="leave_reason1">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!leave_reason.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>leave_reason1</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+          </TablixMembers>
+        </TablixColumnHierarchy>
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <KeepWithGroup>After</KeepWithGroup>
+            </TablixMember>
+            <TablixMember>
+              <Group Name="Details1" />
+            </TablixMember>
+          </TablixMembers>
+        </TablixRowHierarchy>
+        <DataSetName>tb_leavreport</DataSetName>
+        <Top>3.20834in</Top>
+        <Left>0.98702in</Left>
+        <Height>0.79166in</Height>
+        <Width>8.1979in</Width>
+        <ZIndex>5</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Tablix>
+      <Textbox Name="Textbox24">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>LEAVE DETAILS FROM  </Value>
+                <Style>
+                  <FontStyle>Normal</FontStyle>
+                  <FontFamily>Times New Roman</FontFamily>
+                  <FontWeight>Bold</FontWeight>
+                  <TextDecoration>None</TextDecoration>
+                  <Color>#000000</Color>
+                </Style>
+              </TextRun>
+              <TextRun>
+                <Value>=First(Fields!fromdate.Value, "tb_empdtl")</Value>
+                <Style />
+              </TextRun>
+              <TextRun>
+                <Value>  TO  </Value>
+                <Style>
+                  <FontStyle>Normal</FontStyle>
+                  <FontFamily>Times New Roman</FontFamily>
+                  <FontWeight>Bold</FontWeight>
+                  <TextDecoration>None</TextDecoration>
+                  <Color>#000000</Color>
+                </Style>
+              </TextRun>
+              <TextRun>
+                <Value>=First(Fields!todate.Value, "tb_empdtl")</Value>
+                <Style />
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox24</rd:DefaultName>
+        <Top>1.625in</Top>
+        <Left>2.7782in</Left>
+        <Height>0.25in</Height>
+        <Width>3.91719in</Width>
+        <ZIndex>6</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+    </ReportItems>
+    <Height>4in</Height>
+    <Style>
+      <Border>
+        <Style>None</Style>
+        <Width>0.25pt</Width>
+      </Border>
+    </Style>
+  </Body>
+  <Width>9.56521in</Width>
+  <Page>
+    <PageHeight>8.27in</PageHeight>
+    <PageWidth>11.69in</PageWidth>
+    <InteractiveHeight>8.27in</InteractiveHeight>
+    <InteractiveWidth>11.69in</InteractiveWidth>
+    <LeftMargin>0.25in</LeftMargin>
+    <RightMargin>0.25in</RightMargin>
+    <TopMargin>0.25in</TopMargin>
+    <BottomMargin>0.25in</BottomMargin>
+    <Style>
+      <Border>
+        <Style>None</Style>
+        <Width>0.25pt</Width>
+      </Border>
+    </Style>
+  </Page>
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="leavdata">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>746777a2-bd92-4e37-9045-b2e5e521e98a</rd:DataSourceID>
+    </DataSource>
+    <DataSource Name="leavdata1">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>75f8040f-7976-4585-8815-488f6b1e5074</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="tb_empdtl">
+      <Query>
+        <DataSourceName>leavdata</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="emp_code">
+          <DataField>emp_code</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="emp_name">
+          <DataField>emp_name</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="designation">
+          <DataField>designation</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="dep_name">
+          <DataField>dep_name</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="branch_name">
+          <DataField>branch_name</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="join_dt">
+          <DataField>join_dt</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="date">
+          <DataField>date</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="time">
+          <DataField>time</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="fromdate">
+          <DataField>fromdate</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="todate">
+          <DataField>todate</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>leavdata1</rd:DataSetName>
+        <rd:SchemaPath>D:\Ma_Project\HRMS\Ma_AppSuite\App_Code\leavdata.xsd</rd:SchemaPath>
+        <rd:TableName>tb_empdtl</rd:TableName>
+        <rd:TableAdapterFillMethod />
+        <rd:TableAdapterGetDataMethod />
+        <rd:TableAdapterName />
+      </rd:DataSetInfo>
+    </DataSet>
+    <DataSet Name="tb_leavreport">
+      <Query>
+        <DataSourceName>leavdata1</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="sl_no">
+          <DataField>sl_no</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="from_date">
+          <DataField>from_date</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="to_date">
+          <DataField>to_date</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="leave_days">
+          <DataField>leave_days</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="leave_type">
+          <DataField>leave_type</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="leave_reason">
+          <DataField>leave_reason</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="status">
+          <DataField>status</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>leavdata1</rd:DataSetName>
+        <rd:SchemaPath>D:\Ma_Project\HRMS\Ma_AppSuite\App_Code\leavdata.xsd</rd:SchemaPath>
+        <rd:TableName>tb_leavreport</rd:TableName>
+        <rd:TableAdapterFillMethod />
+        <rd:TableAdapterGetDataMethod />
+        <rd:TableAdapterName />
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
+  <EmbeddedImages>
+    <EmbeddedImage Name="logo">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>iVBORw0KGgoAAAANSUhEUgAAAaMAAAB4CAMAAABoxW2eAAAB1FBMVEXtHCT/3gD///8AAADsAAD/5gDvPyTsACX/4AD/4gD/4wDsAAv/yQ/tEyT5wK3sABPzcB3tDh3zblX/5DPwUC7uKRz/1gn5qxXtJyX72dP6uhH1ixz4pBT2fR3yWSD7zb7849v+8+zvQzf85+j5v7XzaCL2oZH0jI784+Pzc2j0g2zxYUv1kYDuMx/uNi/xW1T3nRbwSSP9zg3yeXz6sxHvQUapq63Ly8vs7OzYKy7g4OB5RDOFhYXQ0NCdnqD6zM0SHhVzc3O8vLxcYmUkJCQ3NzdHSEnm5udvcHJdXl+0tbeQkJDyYSP3lBj0eBz1ih09Pj8fICL4sqpPUFIAAwAAAA/3n4bKMzMOEyKbi0AUFRdoQzGVOyr1jHjOLzD5uqaFGRRSJBrGQzkPISVaGAmrSD2IOTA+DgC2GyCTChPwUT7wWVx8NywYMCgiGRD0e2NCJiOaTTy4OTXybGj2oppOOCkAHhooGgxHQjagLRxjPSopQUKAOyFyHxgaAADvOgDuNz4sDgBJBACwnj7IsjYtKRpdVTLgxjBZVkWSgSHqzi+Celc9NhZ3aA6zoUliVQ0mHwAyOEx3azq5oyqPgD8eIS62oBoAACKEd0NHQzFbUB2UgQBvgI/rAAAgAElEQVR4nO2dj3/bxpXgyRmRBCgiNO2IomRLlhzLTRxTllQHgLEAEkKkSAKyTZpWbDGNvE2atOdt0ts26Xq3e7ft2YkTbZNuk2276f6zNz+BGQCUqR/O6m75Pq1DAIP59Z15782bIZXJTuSUy7nMf3UNJvI8mTA6/TJhdPplwuj0y4TR6ZcJo9MvE0anXyaMTr9MGJ1+mTA6/TIGI0VREp8m8j3K8xgpqrr/7BxD82w/W1RffJ0mIsuBjBQ1t//kq9//6c9FclXd+uwPXz4tFieT6fuVgxgp57794o+2bsNvshiLsg+bjv7H
+B//+7ABISiSpd0ckH+P2kTI4ztORhSsHv3+o2j3nJpGDGKlPd2C7bYDmY8JIfQK7wAFd+K/F0ZWqlrhUhaLCmxty+cpGMq2QS1ZswoEpR9zmpeZyuaKqjPc0m5alVPsN6fWSEntf6MCNZDvkDKJClJGddLCuK34HPcsBTbiP3yr+B/SADxrw2WibVLxT4HI+TKXeCG+u58TUSrVGb5+RW6FeoLdvC6lzNOkdeXwU6zTlYnoGoWS2b81neYXU+djT2uKt+Sp/qrCna1ErlQ1a+Datz+3Y64X69vn5anLgKlX2fEGek9mV8M1bUSdFVZY76XmMdqEN/AGE3+aKxWLuc2halt9q7Y+e3cXzhQwVbTusdHFB4zcXpeLVGzV6v7YR72KavBT1Uy6PMymcl7pCnecZxzKYzcREK9TOlHIKe6uWfLoyz54qJVK4zKhOUq3Q2i8UUnJfnE3Y6eIabbeWlxV/9gzvD2FwFsNcY500ipFK66fst1rAhhB+/mR3d/fJv22aXXTxJWtL2vSOGGW08Dnt3rTib7PUYodkBUYr0fRIZ3SH5RybX0lGpCPXaHZJRuTpLfr0KIzI+4tVWb8o1W1euxviE4GRlg+VnbI+qpPSGeWePaVNVr584GFGTJrdPoTDp6RARd2Nq9msxKgwz01sVcukFq9U61pqtTijjBY1Lo2RUuUN09alyqQyQqkukLdTGSGhVI7ICL2xLVtFpcSL0c5IzY4YZQol3kmlenonZUcwegJ3vsWzQM1+vQPj8m/P8CMl+/nO43MJSCKjW0XeYSMYhSiQzKtpD7SaIk9GmREydGEGs1IG6YyQ8lQOYFQgqvXIjDKFFalzkW3mxdZLQk9JjJ7bSemMik8xiq+LSu7ZNxRRr2O7bmOzSS52vvsaqTn1mz9Znc+rCRUs6LoV9jB3p5BefG47qtf5VEaopziTNEY5obELYjU4o9AM8+m2IDJKPD1TPAwjwWngOk2yirl61LwLQvNERjzL
+rDKqk1IZqc82HRcptd1zu3/BfAIHALNtWaYJgGe3MKbHz7Kfb5lWjy2cRjDK08GjVBfTh4g4nLV1EXfEKBqBKYyUqjCIa1IGlFFhNodFnV9b59Yb9yIruDBPnhZLFxZZHqSwcRnVqzkmpbU8YyTWTpzkmuh3ioxQLrSTsuuHmEfKue9cYALLH3yOJlHfN4ERDFrIDvV7XdcB7QBD+uybHcPswf6DJ6MZcf2lbORHMLoVVRV1mDDSBCVYWMiNZFS8IGYgKjvO6AIzncUqH/u4GM6IGTslfErM37iMaqH+UoobtIe1bQFF5M3i3KojGNVYJ2VFoM9jpH4Bt0BgtK0t5B64mElvYCNV53sNu9Uc6gAtkLD7gNayaCrBp7IvwxjRPqD6i42nWrx4Nr+0fE1sf5wRMxJpjJTqCmlrnrVsJCPSjbQXif6PMUJPc3SqkxofnhHKkb6jrUfKTqHcNFq7wh2h4YwRbTddIamz6Z00gtE3EOqgjWdO0wF6s2sbrq/76P+u5+rdVs8AOmI0tLxOG2zC3TRGGqkEWyFR06lRICKjEh1Na3SaibpKZKSxJUQKI+o3FZgiE+1yghGatLTn76Qx4gUWFo7ISFFpXfPRPa7qLtAn62JEgXbPYi1qXpEsImqJTkpnpKhPHuwAH2HogvbW0PU83W04Qce1fc8JPKPRtwGyRHBgAefBZ09jq2vOiBZGnLIc6cL87XjxOa7W6dTThD4RGXEllmRUpN1eL7EOFtyOFEY3GPF0RvPHY5Qt1uPziE5NtCZgii1SxZzRAu4YtkIiqyNtcWU8RkgtPN3RPQQBWM2OaxhGF1KHbrjVCUzXD1oIHp5lg53Pn8UDIJwR0cVE+StZUu5KnJGSzdPJlmN6YiUaaRIjLU8CAElGFL62yOaTOFRTGFFlot1+IYyYOdEWoyVplmrPhdwsyzoxjxZIlxSon1InlUsM5BGMUEfvf4YRObDhe3pLXh35rqFv9UwLQYK7uUTgjjMi
+bSYdSh3/wtpCrPjQ9Soyv08rxRnlmS4nEyTBSJ0PLQwdqoLbkcKIhjTS7VE2d5vmcOdojBTmOWtnwltskqM6MX+iJuCjjG6TVtIakU7SLjCzMAYjRf0O9h2zGSDl1o0vYVuB58EOsUlPkmFExmiFNIqskJgXMR9nlKVuT21DYf6d2P2k9to6bSd1mJOMaBwIrUnUNT5mRzBSlFwpw4ZEil+n5DYyUfqxfe8N7nvnsgvs/XA1p2SpP1NDubPRESq7kFGJKZJwdTS/MD6jXTRfwNbAN9xElAGZKeTitQIcxhsmg6ucUXZRoyaUBq1QN8cYKVXSbBxU5LoqHzqunFGVTRDcN3FG3G9CKw+lSjOoh9YgZIRjwcVctnQrQ+cqcSyi9RF5Wt1Yq1GbUZ8/zDzaXmGyXmCuey0aJKwINDHVG7ToxcQ8opEsNMFYTKumjsOoiDdClP3HyP3WW67uNlMYwWbg233LasKdJyR2IgZ1OSOmPOZVpZQn1jAXU7XcPuCRq7JFbqh7OKMNHhBA/necEWs6ie7zgEU4VBkj7cwtJHfObOd5bIkEaVkHarfjT4k5GTvOoIXCXtciv4CpOtIklTaizoP4IaPsGZyodkNVqrS9uTEYFf/1i2+f7eeewKFj9m1f76chgjBwje4AoDn2eF9Vi9l9wWsOGVFde16lLihaHsQYsRUJGfrc870djkLOiIW8tO2qEmfE4kB1uihlyfhM5LEgjUZqeC+yzQ4e4Ig/pQbtqPE6LTMr+Jx16tXhrmGNKJzn4VPOSCVrcA110izrpDEY5VrIqf79V4+Rw+C2DGNrBCNo63rLMSHcefr06y//8N3XUWtCRiVaWpFWsDAbY6Rs0KFMllDKBtUGea6rQkZqlWohbbYYY6Rk2XoPYwlDGRsxRjFhOxgjYqqFM/TYxlEYaVphXdiAYGvawkIxGzo3YTwoZKSQeqC5TSOaSPc+n5Hy9I9t0PY72BoNOwGyOF1/mACEyPV8v9ch
+G0vwQW+z9UWUZ8goR/Uxc5AL2Rgj7icw7cDMKnfDQkbcHdBqcV3H9s+YlVYWoijCSEYaWtMftH90Rzny/lFt/cys6OSqtwVPk+8jcb8z0nVV0qb6RpGulDbGYKQ+2dmyTYDWRsDbMvQO7JtOchK5Omw2kB40UbqOZZnAvpfGaJuukOjqKK/IjHi1a1UVS5GZj5BgyIgHZAtrMiMeTymwDNgKdZHZxpR9WK1Qn+VPk/uwWqF2QTnkPizdhCeSn5eWIcyfydRVWrtbkt8ZMeKdtEFtdnUMRsUvH9hts4EjDPaW6wx6g7a9FSN0DwYALWqNoO+1WzCw2obhweigUMiouEZVLLHsaG1YlBmxdev2PJXZOm0rW3JEjLipQT76usSIr1tZBrzXmb6R7RE+cbB+5kZ4NFC2R/g8w/ptNA3C3bax497ZGwvMX8xIO61sM0hbKZG6ldgQZLo8YkQ9i8J5MsKQD1gcwx59pYN2BzsF5iDQAxjoDUsn9sdyNruOQ0Lergtsu+m6AxsM4BA5F2g+RYHVkBE9aaCt3KKLsxgjHh6vcWFdyo5gCIy401dYkBhxvykjZ4D0lchIWzlPZO1GaUMVrAXz686kPg0ZCZHBEWtYRVUvMINZuyCej6GLo0TzZlWZER2A2jZpDO6k5zJSzv01cNoA9KBnNm3fRmh8s9MEZqBbbeDo7WDLAG4AGqYLXaMxQAZpCEzXGsAnSUZsutdJqAA5XxIjJRttf4nCwzkSI7aJXKDrKcYot56eAduOifaP8AqoqKrSoQ95fRR/erg4Q46feincEM6GpTp+3GuIGLFFYo2ujkrKGIz2WxD+adAZQsca6pbd8zYbQO+DtgOAZQAT2R4HuB3PRRNoy200QQCbCNAO3rNNMmIL7QzrbIkRC3CmtIKaVZER8gfEAOt55nulIgqdkGQsSJRkLEgUHk4XDlwpfOKlxIKYscHLY55d8UI6o4xWjTMStj/zxewYuk459/TJ17t/QKsj
+C+m5ATR9y2k1CSMAPPwPYtQDQcMbukbQwvGgj7/6anf36xR7FGkj2jZZ190e1Qg6UmVG2VoEhDEKzwMlMzg+IzZphK1Tnh07fCQxUlgkEFWXWTSx52WhtRcYqbFOGsMeIQVbzO3/CTOy3V5T7wycoM8YmQ5l1PJ8ZIEC3W6aiNE3WaQvhENcESNhqxi7xCIjhfqcwkI9XEfW6YlYkZFIm7eS90JKBuSd4zFa56G28IXzkvqTY6pKlfoNODxMb7DzQMnmsdWcwCjyP3Hm4zAiJRBGQ89pQKBboMPnEQAGZWR2bXcYOC6ZR/8Zyy5ipCjhYMLhd5ERiwNl8ouCsHYRSy0zis6pcUaMvyZlwMwWcTuOxYht7xZuhbFFtkTmC5xY3Dt0IpnfxhwibV2sHas/2YyPGIkntnAnjc2ohRnZbgfauu0bfWDqpoMxmb5DGBmOM+zY3RaOBv1n+h5fFAQlrcEBEYERD69dqEaSpas+ui0pMwr975ARiwNpa2IGC8IWznEYIUXKw+1FckJeZbuR4WnaGCOFxt0yfEOcNbx2Q6wd907leZRVowOCG4dh9B00zKFhdKBnD4A7dJHL7RnIHFkBHHR6gd/yBohigP26nfj2hMAoPBxLtygiRmGcuyp8VYBFT2jLY4wQEw6JMGL7Z1q+pAoZ8P0FbLqPx4i5alpmrYS6d2N+mxkcfvA3ceakyl1/euooHCyRcDcC7yKJjMJOIsHKcRmp576BrtnruA1og8Dx8SJ2aLfdNtk/R7jAwLBbbjBooLXszoi9cswoNEhE/QiMWBgndniT2Si65RVjFAUGhG1DtK6Q1vY8IoFX88diJAxurEzXM/yK55bY4+MWk1Bkxwnl083IEdF4mdI8Ck974naPx0hV9r/9PY4zbBpubxh0u+YmDdJ5XodsVAzMwLP6Tc9r4jgD3N2XT6ILjCJde0NiFHam3EUq39BTk4yyOe42YEbcrY8RYCe5yBLpmIxCd0dwRqJAU8o+
+bGgxZ9XQeJWkjmERRRxEFhlF56yxrRvLr1OffvX4Lx2IvIVWEGxBF+i+N8Bohn26Z77lglbHhl3dh20DwmDns91zubT9o2hg08MyAqNS1JfJjiOVTTAK/W/CiK9qRxyvRkuk4zHCXz7JxEWLtuJTzm4xi6nlc3xLLy9rGH5WuF5SZEZszpKt9LHWR/hgqmEihWYObcsdQh+5dfZmFK1rdayGB4Kea2ziuHerbbXgg/8QtmMFRvzgj7ZNDieFjPh2yoJcEUWJzGqCUXjcETNimiU8q8yFuSJ4a/d4jNIgafUoddq5ILZIQs4g9wrlzBWFKjsSe48YZUNXB/fYOPMohyaLi+1OA3S6rt/AF7bnCRtHntHvurCjuy0fDHFiHBj/s7B/dAfvmdEvU6lr+LNGN1FQI/DnRTTp8uSTNhvrIdT1JDnyYBEj9ilsYnWRPkVaPpenH+MAkEtP7msog1mtkJaEM8qQpyMZoeJu4c0/zkcrFBaFc7S0KRIjNIlZ7Utk17Agf8kgS/wekgD7neQj/e4R7yRivRAj/PnA74gVd2EA3HZrOHTaeJmKlFnQ83RhX8KAentz4BqdHva8m5bbtnpNYR6ps2ewkEGkbJDPK6S26hq5uFNUSuTDmYX4eX60LqHpS4o6vxJPwm6duaDydLfjX0lUqrdZgSgDoegkgdJtVtAIRPgAW/bCynodf30vU8sv3imJew9rKeUXacNRC9l/Es0rseahB7fIp7VEXcJOkl+VGKnPoAMs0LaxS9fTjaDVb4NOJ2LU1e1GCwaeizTiFuyawDLB5h/Er7io9Jw7ayg9Ei8/YHeT305X2CkbJUysJJ+qB2VQDDOQik4hwNONFgVZ/9L8jRs35udLVbmslNrxm+h2btzmqcm6iL0XiewznPvrwHVdG7kJDmg1dL2Lt119LxhQhyHQW44+sD30f4BWTR0XJ37wdKTK+H9c8N6DiqPiB8J88RI7F/QEs/jLt18gH9uBtu+T77K0
+bN+wG75l+fi0net73Sa2Q3/5M/H1+ilf55vISUpsfZR7DJv/ruT2P0NrJKPZ8fygRQ6eBAAEeH3U7/q62+2bZG2k5p7+dSftJORETlTia9gnW8+w2/4EY/GRA+e5bncI7fZmgGZOv98wfH3QxD/SAD/Hy+Rz335xwLfMJ3IiEo8FqdSU5XZ3kAPuNAeBF5i663Vajcago/tGEPS7wBxA/tsn6sGWdyInIOcyuVQ59x1aDeHTDQ3XCDzds9uB73uu10PzC3+1Be6nvzeRk5dzmXyarP9o4Dfh0ADOJmx13MBt+A3dDppD28QLI+i5P3459cWJnLxsy9uFTCq/HBomdhYaFrACNG2a/V6/Dwd+GxjkmxQ66P089c2JnLy8nAgeIqn8EkHoNFs2wjTw2gC0Dc8zTAAsHTt3dqPfabff/zDt1YmcuKQzuv/WAADT9UELr4Ca3UD3DMNDa1tMqPWW0W4AgLy+Dyrfd3X/W0o6o70fDwzbM0HnJ5W9v5HPqfY/yLzXNE2rozfghxNG34eM0HU3P8XrIwPe17SaDAnPnZ93AP6u5Qffd2X/m0o6IyQf3tt0hsTirH7aMAaOiyaWpb//c/Lwx64//J/vncJZFG4n/P8kIxll3vto+PEe+fS3PdN3TN91HLD1SwJm7+P337mZjqgyLUlZvB2+IV1UxAshQfzmAVmw51Mz+fzUVFm6XZ6OSaLG5ZTy2W1ee96qivBMyAo/5aUmypvOpD8oZxIPyuXUPh3NqFL7kPoE2v+ABrDbbuBYdpNOnsp7oyZR5epLklyh+9eVs+jzw+vspUcP0dW7rJKVa+jimpzdKn714RvSzcov8E2exTS+OCskqMy8dpGcAly68kY5ul2+8lJM4pBWcYq3E80pv42rUBfqiOQRTVZ7SC/501/hpPRZ+WG8vItCMaK8zXb2y3fDWw+v/WompV9HM4rkb5Fp6vtAtxrwLTqPMpVROqV8BUiyNENvX8MXr7GXX8cXr8yw
+Ny6ji8szYiaVX5B3r5WTOb80Ra+m8MXVqEGV2uWwzOWrU+H9qVdATKYyslxaQjcvlmN3M1OY+HJdqGNYo8qjZXrJfsmp/AOclI6eqaV4eYAmWo0/mKul1XDuarx+YzG6+ZHgMvw8/ZffQjmI0bLECNwtR+2XGU3N0fpOpeT8Os0jxqhySeqCaFpOvToWo5fSGb0SY3SRvEyYHJrRXOz2xVRG6P5qvCpjMFr92Ttkl7yLVko/2zs5RsuXKmH7JUaVS2yczqTkfJHqqhij2kW52FALniyjZcro7otkBC7HaziOrtv7GH9BFgC0nv375/lytCfnQrk8mhF4OB22X2IUjlNJ2XH6NBOZ0TR9tnz5yhXaFcs8P8poTpDjMKKzOBwQKYymXyKFkFJfJR+XaCLCaFmox0OJ0RIWNjTfjXXyGIwq7w3x6VT83TH4zniMpmZCYbfTGC0TM5vC6CXWB2+mMaKdLDOaIa1buj5VLpevklQ/YK9SRkJ9pLmJ5VCMyKhZXR7NKEPKmP4hqcOUUCBhdHEmWRHCaLl+Ccl1OkEvxuo4zjy6j+ZRyyS/PjPmPErYvVRG4HI5k8Zolc963m4hZ0wGvyUxoh7JUp2OZAIptMivptZHkEMxwjWunOX1S2NE7/xQHCe0UYRRSvdRRriGlcoU7ZlfycnGmUcVbI8M/NOCv75ZeQ6kQzECeCIlGFGv7mE4bKWccffjtBKjGaJ8rjCvmnhQy5dYD5wcI+L/1XhbjsYopfyIES8o5tA+l1Flde9Hv36/jxl14L0WfOf+iLUrr92hGM1NpzAiXt3yDO6SJSGjyBu5UpYZUadueZXPqk/mrr3MXzxBRpcxF0SC1O+lF8Oo8hp+MbaGO5BRpbL6wU/g+0HbpfOo6Rib8Kcf7h0wmRijCpPwdpIRGYnI/4ozol7dQ+p/5+M5kzenY4z+Dkh6pCas1xmjciiJGo/N6C6uEWrCDOrU5bePxmg6WRGZEWn8sjymDmBUuXn/
+Hfh+wwFW0BlQXdf1gOkO4Ke/vJkZgYn25KPrTH7LbycZvUsmUi3BiHp1r1Gz8klZznmO6wKJERl8d5Pdn+GMroTy9qV4ivHnEebysFw5i7rx4rtHYrQUVeQaX8RIjDIzKfN+FKNKZe/Dn8KmbwJvgJy6gDKCsOeawOnA3334XvpkooyWufyQVTOF0RtkorxWScwjrEaW3qgQz2FuRs55bh3fXbpUkRiRDvskGYnLJNdHUlcSGZ8RtpOvThEil68eiZFYEf7FH5kRra/s2I1gdPODx7BnW8CxmwPgm/4mtkfdAA66QzgwANC78K0f3UxZz8bWsD8Yzei3ZPQvTccYUTaXpzNl4ghELg5lNPWQzpkko9dSx8xJMvotzqBOPl97sYwEFZ8ZuX/0N0itIW+7u9nwnaBrWoSRbfQtHXvgvaANLBs+vpl8c3xGb1CLc20qxoi0HmkzqvOulKWc52auEzs2/V/BaAZX+GwF//v6aWC0CYzO0PaBY7S7tukZSN91OyZ0DBN2DRt/rw/obx2PUZmsM5ZWZUaU3AyPXEbmkzGa/gQ/v5xkdO0Ae7QUytwbR2dERtMnZJ5PHc0eLQsVOQFG7ZZjGDqaS6bpOl4AtwLY04cOcG3HcuFmEzoHMHqbW0Ze8TRGlQrRZlfvioyoYzM3heVN/Pjlipjz3ExlhozC1QSjyB6JlpK2maziqST08yEY4eFx+Syp39EYXYzqEfouaYzG8b0RIyswdc/wvEZvQP6MARZyAqXlg26j7XQOYhT6umEHpzJ6RLr7osgojNVxuTst5ox8CBpUeCgykv26yvVH0Z7dSa6PprFHt4RdmitHZZTiaMmM6mP7dXgedT3LcrvI+NieZZqWg8Roty19MHSRN9HWjYMYJW6nMaL9QCSaR7EAduTZcUZsxSoyktdH5bvLl38xxa5OklE5v8xKvjp9REYp5cfWR/hqaUxGlt52O82GAUzH3fwI/u53/+env/sY/mbTxd9wQZ5E
+98B5lLidyijchAgZVcJYXSjcF+CM2EQSGLH9M25pqOZnVyfJaCZ0QK6/KEb0xYfj6jo7GAZmW9/8zaf//LO9vb2bqzf39u7/7B//6aPf6KZjDw+0R2MyinZiQkZXE4x4hUNGmSlONhavo6WWieabYztlJzqP2BYI8nPKL4jR9PjxOsTItF3scv/kg5qkQ7VK5b3/9b/tttWxToBRhYf5OSPq1b3JBYhDLGRU5iA5I0b2Ndy0So1MKm7GGKPoXG6ixpxRLEHaPGJ7+IhW5cj2KFETxgjdqFSomVuO+Z6jGG0hf8F+/9P7taSRq2T2/vkj3Wq7x2fEN+c4Ix6u4kI6mO2OR4wytTmZUWaaoF4+i17JU4P2umSP/kU44B537Oh5hnqUgL2YMo8qb9ByPzkyI/GkPXtAGeEavvyLy2wIyDUcxejX9+7d+/HIE3SVvZ/eg/8weg07NiM+kfh2rbxupZldno4uKCMeOA8ZcRW5fJHReyj7sqKcjTXqUmx3my0u0+YRPzhytnJERpL8HbOY8b3y5fx4+7A37yNZHYUIF3n//l7a2YZDMuJrXj6P5PhP5RK+XFqNcmZeHjs1IJwLkt3BpUujzzM8j9GrIxmVMxU60POZk2D0xghGicX4OPuwh5HDMmLdTRlRJnPRwZgyeUgDsyKjynXR9ybZiJCWHh1wLujojNDajAQ5Xpl6gYyWryZiw98nI5DGiD6hW/i05W9GlaR9Qo8CkZyX+PmIizFGmVoUhLr4SGCXOF/3PEavCIx4UG3mMq0jXS0jT/MIjBIHhq6nMXp4PRnSOmlGmUdnkSSV5CV8m0+QVXwRKkp88Yh8qryOP4s7PCQlyw7n/Dp/Kx9PmSlPv/vm3NLc3N1HU0LxNEtR4sfXarEUrAj6Ii/uEatjjRd7SXx6KZHvaqJ68WLCt8UaPppKO9V84owy4vbrqNuJi0riY/LhAVlQKU/PrNZn4qfA45Jas5QEUuLwIrz5nMqk30mtyIGV
+w3LyjCZy0jJhdPplwuj0y4TR6ZcJo9MvE0anXyaMTr8gRlMTOeXyL5l4jGIip04mjE6/TBidfpkwOv0yYXT6ZcLo9MuE0bHFxN+6B5bDr9utQE5AHpmuhb9TbEavGUgcMIZMGB1brCb+1+1E17acwG7i32eELmi2jOiuQf7KyjgFTBgdWwz88+cADvl1glHQYrOnb0uveWMWMGF0bHFhz8R/7QZ/bBi20UaMfBtptgb6BwthZAaWDnsucOyGTu4itJbVBqZte4EDDDswA/TAs5MFTBgdW7ZaUAdbQzQtmnBwDwaIkQ5t0IGNLUggEUYW9BuwbxtwqwsJB2OIv2+H34FQt2BnS7eRtYKNZAETRscWGGw1DWj3AhN1MJod7VYT2R4LbuG/J44TEEZtaIB+w2zAQO9h+4RS2o5hefjPGUHdg4021n4+TPEiJoyOKxa0kPkfgk7HQRgAZnQPfXDgVqPRJWotYmSbvT66a1NG2B/0SVIduHgydrutlGk0YXRscZFCG6AODtBk6iD3Gum6RhdaFppU1sDDKdATC11jRqAxtIBNdR22R/hvVgMb6qZntshf3DVSSpgwOq50BiYw0EwxoEV+HwExCkAPWi4xNwvXpv4AAABsSURBVFgCfBszGtrI6YP0J7KAcQ//TSlAftPed2Efe4ewm1bChNFxxcJ+AR7+hmk6uuW0AfqfaaD/6Ab1udv4W5DAMYGDklqeR02Oie9awPQ8Cz/SURZemjWaMDpNYqZaowmj0yRGMz009H8BF+sJWXvAvHwAAAAASUVORK5CYII=</ImageData>
+    </EmbeddedImage>
+  </EmbeddedImages>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>43ea1a16-f286-463b-bb41-4a1895741049</rd:ReportID>
+</Report>
