@@ -1,0 +1,210 @@
+@model AppSuiteMVC.Models.MenuModel.MenuListModel
+@{
+    ViewData["Title"] = ViewData["RptTitle"];
+    Layout = "~/Views/Shared/Appsuite_Layout.cshtml";
+    var rpt = (string)(ViewData["rpt"] ?? "");
+    var allowed = (bool)(ViewData["RptAllowed"] ?? false);
+    var isPenalty = rpt == "auth" || rpt == "short";
+}
+
+<style>
+    @@page { size: @(rpt == "cust" ? "15.5in 8in" : "A4 landscape"); margin: 8mm; }
+
+    /* RDLC look: plain white page, bold centred headers, light grey borders */
+    .rp-sheet { background: #fff; padding: 10px 15px; }
+    .rp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .rp-head img { height: 60px; }
+    .rp-dt { font-size: 12px; text-align: right; min-width: 200px; }
+    .rp-title { font-family: 'Times New Roman', serif; font-weight: bold; text-align: center; margin: 4px 0; }
+    .rp-sub { font-weight: bold; text-align: center; margin: 4px 0 10px; }
+    .rp-table { border-collapse: collapse; width: 100%; margin: 6px 0 14px; }
+    .rp-table th { border: 1px solid lightgrey; padding: 2px 4px; font-size: 12px; font-weight: bold; text-align: center; }
+    .rp-table td { border: 1px solid lightgrey; padding: 2px 4px; font-size: 12px; }
+    .rp-note { margin: 10px 0; font-weight: bold; font-style: italic; }
+    .rp-total td { font-weight: bold; }
+    .rp-wrap { overflow-x: auto; }
+
+    @@media print {
+        body * { visibility: hidden !important; }
+        #rptPrint, #rptPrint * { visibility: visible !important; }
+        #rptPrint { position: absolute; left: 0; top: 0; width: 100%; }
+        .no-print { display: none !important; }
+        .rp-wrap { overflow: visible; }
+    }
+</style>
+
+<div class="col-md-12">
+@if (!allowed)
+{
+    <div class="row"><div class="ma-header col-md-12"><h3 style="color:#091221"><i class="icon-reorder"></i>@ViewData["RptTitle"]</h3></div></div>
+    <div class="rp-note">You are not authorized to view this Employee.</div>
+}
+else if (isPenalty)
+{
+    @* old penalty pages: header, Export + EXIT, "Penalty Report" bar, one table *@
+    <div class="row">
+        <div class="ma-header col-md-12">
+            <h3 style="color:#091221"><i class="icon-reorder"></i>@ViewData["RptTitle"]</h3><br />
+        </div>
+    </div>
+    <div class="form-group align-center no-print" style="margin-top:15px;">
+        <input type="button" id="btnExport" value="Export" class="btn-prop" />
+        <input type="button" id="btnExit" value="EXIT" class="btn-prop" />
+        <br /><br />
+    </div>
+    <div class="widget-header clonedInput align-left no-print">
+        <h4><i class="glyphicon glyphicon-th-list"></i> Penalty Report<span class="required"> *</span></h4>
+    </div>
+    <div id="rptPrint">
+        <div class="widget-content"><div class="form-group"><div class="ibox-content"><div class="ibox-table">
+            <div class="table-responsive" id="rptArea"><div class="rp-note">Loading...</div></div>
+        </div></div></div></div>
+    </div>
+}
+else
+{
+    @* leave / customer complaints: same look as the old RDLC report *@
+    <div class="form-group align-center no-print" style="margin:10px 0;">
+        <input type="button" id="btnExport" value="EXPORT EXCEL" class="btn-prop" />
+        <input type="button" id="btnPrint" value="PRINT / PDF" class="btn-prop" />
+        <input type="button" id="btnExit" value="EXIT" class="btn-prop" />
+    </div>
+    <div id="rptPrint" class="rp-sheet">
+        <div class="rp-head">
+            <img src="@Url.Content("~/images/ma_logo.png")" alt="Manappuram Finance Limited" />
+            <div class="rp-dt"><b>Date &amp; Time :</b> <span id="rptNow"></span></div>
+        </div>
+        @if (rpt == "leave")
+        {
+            <h2 class="rp-title" style="font-size:20pt;">LEAVE REPORT</h2>
+            <div class="rp-sub">LEAVE DETAILS FROM @ViewData["RptFrom"] TO @ViewData["RptTo"]</div>
+        }
+        else
+        {
+            <h2 class="rp-title" style="font-size:18pt;">REPORT</h2>
+            <div class="rp-sub" style="font-size:12pt;">Customer Complaints Resolution Details</div>
+        }
+        <div id="rptArea" class="rp-wrap"><div class="rp-note">Loading...</div></div>
+    </div>
+}
+</div>
+
+@section Scripts {
+@if (allowed)
+{
+<script>
+(function () {
+    const GET_URL = '@Url.Action("getAPIData", "EmpProfile")';
+    const HOME_URL = '@Url.Action("Dashboard", "Home")';
+    const RPT   = '@rpt';
+    const EMP   = '@ViewData["RptEmp"]';
+    const FROM  = '@ViewData["RptFrom"]';
+    const TO    = '@ViewData["RptTo"]';
+    const TITLE = '@ViewData["RptTitle"]';
+    const dated = EMP + '~' + FROM + '~' + TO;
+
+    // flags + labels (labels copied from the old RDLC / old penalty js)
+    const CONFIG = {
+        leave: [
+            { flag: '151', indata: dated, cols: 6,
+              headers: ['Emp Code', 'Emp Name', 'Designation', 'Department', 'Branch Name', 'Joining Date'] },
+            { flag: '152', indata: dated, cols: 6,
+              headers: ['Sl.no', 'From Date', 'To Date', 'Leave Days', 'Leave Type', 'Leave Reason'] }
+        ],
+        cust: [
+            { flag: '98', indata: EMP, cols: 8,
+              headers: ['Employee Name', 'Employee Code', 'Branch Name', 'Branch ID', 'Post Name', 'Designation', 'Join Date', 'Resign Date'] },
+            { flag: '99', indata: EMP, cols: 14,
+              headers: ['SL No', 'Branch ID', 'Branch Name', 'Docket No', 'Customer ID', 'Customer Name', 'Disposition Name',
+                        'Sub Disposition Name', 'Registration Date', 'Closing Date', 'Resolve TAT', 'Employee Post',
+                        'Work Period From', 'Work Period To'] }
+        ],
+        auth:  [{ flag: '101', indata: dated, cols: 3, penalty: true,
+                  headers: ['PENALTY ENTER DATE', 'TRANSFER ID', 'PENALTY AMOUNT'] }],
+        short: [{ flag: '100', indata: dated, cols: 3, penalty: true,
+                  headers: ['PENALTY ENTER DATE', 'TRANSFER ID', 'PENALTY AMOUNT'] }]
+    };
+
+    const $area = document.getElementById('rptArea');
+    const esc = v => String(v ?? '').replace(/[&<>"']/g,
+        c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const cell = v => (v === null || v === undefined || String(v).trim() === '') ? '' : esc(v);
+
+    function parseResp(t) {
+        if (t === null || t === undefined || t === '') return null;
+        let o;
+        try { o = JSON.parse(t); }
+        catch (e1) { try { o = JSON.parse(String(t).replace(/\}\s*$/, '')); } catch (e2) { return null; } }
+        if (Array.isArray(o)) return o;
+        if (o && typeof o === 'object') return Object.values(o).find(Array.isArray) || [o];
+        return null;
+    }
+
+    async function callApi(flag, indata) {
+        const r = await fetch(GET_URL + '?datas=' + encodeURIComponent(flag + '^' + indata), { credentials: 'same-origin' });
+        return parseResp(await r.text());
+    }
+
+    function renderTable(sec, rows) {
+        if (!rows || !rows.length) return '<div class="rp-note">No records found</div>';
+        let h;
+        if (sec.penalty) {   // old penalty page: light-blue header row, 1200px table
+            h = '<table class="responsive-table table-striped table-bordered table-hover align-center" style="width:1200px;"><tbody>' +
+                '<tr style="background-color:#def;color:black">' +
+                sec.headers.map(x => '<th class="text-center">' + esc(x) + '</th>').join('') + '</tr>';
+        } else {
+            h = '<table class="rp-table"><thead><tr>' + sec.headers.map(x => '<th>' + esc(x) + '</th>').join('') + '</tr></thead><tbody>';
+        }
+        rows.forEach(r => {
+            const vals = Object.values(r).slice(0, sec.cols);
+            const total = vals.some(v => String(v).toUpperCase() === 'TOTAL');
+            h += '<tr' + (total ? ' class="rp-total"' : '') + '>' +
+                 vals.map(v => '<td style="text-align:left">' + cell(v) + '</td>').join('') + '</tr>';
+        });
+        return h + '</tbody></table>';
+    }
+
+    async function load() {
+        const secs = CONFIG[RPT] || [];
+        // one container per table, in order, so the layout never jumps
+        $area.innerHTML = secs.map((s, i) => '<div id="blk' + i + '"><div class="rp-note">Loading...</div></div>').join('');
+        await Promise.all(secs.map(async (sec, i) => {
+            const box = document.getElementById('blk' + i);
+            try { box.innerHTML = renderTable(sec, await callApi(sec.flag, sec.indata)); }
+            catch (e) { box.innerHTML = '<div class="rp-note">Unable to load this report</div>'; }
+        }));
+    }
+
+    // "09-Dec-2026 03:45 PM" - same idea as RDLC Globals!ExecutionTime
+    (function () {
+        const el = document.getElementById('rptNow'); if (!el) return;
+        const d = new Date(), m = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
+        let h = d.getHours(), ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+        el.textContent = String(d.getDate()).padStart(2, '0') + '-' + m + '-' + d.getFullYear() + ' ' +
+            String(h).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' ' + ap;
+    })();
+
+    // Excel = HTML table saved as .xls (same as old penalty page)
+    function exportExcel() {
+        const tables = $area.querySelectorAll('table');
+        if (!tables.length) { alert('No data to export'); return; }
+        let html = '<html><head><meta charset="utf-8"></head><body>';
+        tables.forEach(t => html += t.outerHTML + '<br/>');
+        html += '</body></html>';
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob(['\ufeff', html], { type: 'application/vnd.ms-excel' }));
+        a.download = TITLE.toLowerCase() + ' ' + new Date().toISOString().slice(0, 10) + '.xls';
+        document.body.appendChild(a); a.click(); a.remove();
+    }
+
+    // opened in a new tab: close it; if the browser blocks that, go to the dashboard
+    function exitPage() { window.close(); setTimeout(() => { window.location = HOME_URL; }, 300); }
+
+    document.getElementById('btnExport').addEventListener('click', exportExcel);
+    const pb = document.getElementById('btnPrint'); if (pb) pb.addEventListener('click', () => window.print());
+    document.getElementById('btnExit').addEventListener('click', exitPage);
+    load();
+})();
+</script>
+}
+}
