@@ -1,4 +1,4 @@
-i set proc create or replace procedure proc_mod_hrms_get(        p_flag    in varchar2,
+i set  proc create or replace procedure proc_mod_hrms_get(        p_flag    in varchar2,
                                                       p_pageval in varchar2 default ' ',
                                                       p_paraval in varchar2 default ' ',
                                                       p_as_outresult out result_type.qry_result) is
