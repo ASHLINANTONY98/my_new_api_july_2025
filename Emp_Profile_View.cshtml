@@ -1,0 +1,336 @@
+@{
+    ViewData["Title"] = "";
+    Layout = "~/Views/Shared/Appsuite_Layout.cshtml";
+}
+
+<style>
+    .ep { --ep-accent:#12908e; --ep-accent-dark:#0c6e6c; --ep-ink:#1f2937; --ep-muted:#6b7280; --ep-line:#e5e7eb; --ep-bg:#f6f8fa;
+          color: var(--ep-ink); padding: 4px 2px 40px; }
+    .ep * { box-sizing: border-box; }
+
+    .ep-crumbs { font-size: 12px; color: var(--ep-muted); margin: 4px 0 10px; }
+    .ep-crumbs a { color: var(--ep-accent-dark); text-decoration: none; }
+    .ep-crumbs span { margin: 0 6px; }
+    .ep-h1 { font-size: 22px; font-weight: 600; margin: 0 0 14px; color: #091221; }
+
+    /* search */
+    .ep-search { background: #fff; border: 1px solid var(--ep-line); border-radius: 12px; padding: 16px 18px; margin-bottom: 18px;
+                 display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+    .ep-search label { display: block; font-size: 12px; color: var(--ep-muted); margin-bottom: 4px; }
+    .ep-search input { height: 40px; width: 260px; max-width: 100%; border: 1px solid #d1d5db; border-radius: 8px; padding: 0 12px; font-size: 14px; background: #fff; }
+    .ep-search input:focus { outline: none; border-color: var(--ep-accent); box-shadow: 0 0 0 3px rgba(18,144,142,.15); }
+    .ep-btn { height: 40px; padding: 0 22px; border: 0; border-radius: 8px; background: var(--ep-accent); color: #fff; font-weight: 600; font-size: 13px; letter-spacing: .4px; cursor: pointer; }
+    .ep-btn:hover { background: var(--ep-accent-dark); }
+    .ep-btn[disabled] { opacity: .6; cursor: default; }
+
+    /* profile header */
+    .ep-profile { background: linear-gradient(135deg, #12908e 0%, #0c6e6c 100%); color: #fff; border-radius: 14px; padding: 20px 22px;
+                  display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-bottom: 18px; grid-column: 1 / -1; }
+    .ep-avatar { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.2); border: 2px solid rgba(255,255,255,.6);
+                 display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 600; flex: 0 0 auto; }
+    .ep-pname { font-size: 20px; font-weight: 600; margin: 0 0 2px; }
+    .ep-psub { font-size: 13px; opacity: .9; }
+    .ep-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .ep-chip { background: rgba(255,255,255,.18); border-radius: 999px; padding: 3px 12px; font-size: 12px; }
+    .ep-pgrid { margin-left: auto; display: grid; grid-template-columns: repeat(2, minmax(130px, auto)); gap: 8px 28px; font-size: 12px; }
+    .ep-pgrid b { display: block; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .5px; opacity: .75; }
+
+    /* cards */
+    #epSections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .ep-card { background: #fff; border: 1px solid var(--ep-line); border-radius: 12px; grid-column: 1 / -1; box-shadow: 0 1px 2px rgba(0,0,0,.04); overflow: hidden; }
+    .ep-card.half { grid-column: auto; }
+    .ep-card-h { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid var(--ep-line); cursor: pointer; user-select: none; }
+    .ep-card-h h4 { margin: 0; font-size: 14px; font-weight: 600; color: #091221; }
+    .ep-card-h h4::before { content: ""; display: inline-block; width: 4px; height: 14px; background: var(--ep-accent); border-radius: 2px; margin-right: 10px; vertical-align: -2px; }
+    .ep-badge { background: #e6f4f4; color: var(--ep-accent-dark); border-radius: 999px; font-size: 11px; font-weight: 600; padding: 1px 9px; }
+    .ep-badge:empty { display: none; }
+    .ep-chev { margin-left: auto; width: 8px; height: 8px; border-right: 2px solid #9ca3af; border-bottom: 2px solid #9ca3af; transform: rotate(45deg); transition: transform .15s; }
+    .ep-card.collapsed .ep-chev { transform: rotate(-45deg); }
+    .ep-card.collapsed .ep-card-b { display: none; }
+    .ep-card.collapsed .ep-card-h { border-bottom: 0; }
+    .ep-card-b { padding: 16px 18px; }
+    .ep-muted { color: var(--ep-muted); font-size: 13px; }
+
+    /* key / value grid */
+    .ep-kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px 22px; }
+    .ep-kv-item.wide { grid-column: 1 / -1; }
+    .ep-k { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .4px; color: var(--ep-muted); margin-bottom: 2px; }
+    .ep-v { display: block; font-size: 14px; font-weight: 500; word-break: break-word; }
+    .ep-v.empty { color: #c0c4cc; font-weight: 400; }
+
+    /* tables */
+    .ep-tw { overflow-x: auto; margin: -4px -6px; padding: 4px 6px; }
+    .ep-t { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .ep-t th { background: #f3f4f6; color: #374151; text-align: left; font-weight: 600; font-size: 12px; padding: 9px 12px; white-space: nowrap; border-bottom: 1px solid var(--ep-line); }
+    .ep-t td { padding: 9px 12px; border-bottom: 1px solid #f0f1f3; vertical-align: top; }
+    .ep-t tbody tr:nth-child(even) { background: #fafbfc; }
+    .ep-t tbody tr:hover { background: #f0f9f9; }
+    .ep-t td.empty { color: #c0c4cc; }
+    .ep-link { color: var(--ep-accent-dark); cursor: pointer; font-size: 12px; text-decoration: underline; }
+    .ep-vbtn { border: 1px solid var(--ep-accent); background: #fff; color: var(--ep-accent-dark); border-radius: 6px; font-size: 12px; font-weight: 600; padding: 3px 12px; cursor: pointer; }
+    .ep-vbtn:hover { background: var(--ep-accent); color: #fff; }
+    .ep-note { margin-top: 12px; padding: 8px 12px; background: #fff8e6; border-left: 3px solid #f5b400; font-size: 12px; border-radius: 4px; }
+
+    #epLoader { display: none; text-align: center; padding: 30px; color: var(--ep-muted); }
+    #epLoader i { display: inline-block; width: 22px; height: 22px; border: 3px solid #d7eeee; border-top-color: var(--ep-accent); border-radius: 50%; animation: epspin .8s linear infinite; vertical-align: middle; margin-right: 8px; }
+    @@keyframes epspin { to { transform: rotate(360deg); } }
+
+    @@media (max-width: 900px) {
+        #epSections { grid-template-columns: 1fr; }
+        .ep-card.half { grid-column: 1 / -1; }
+        .ep-pgrid { margin-left: 0; width: 100%; }
+    }
+</style>
+
+<div class="ep col-md-12">
+    <div class="ep-crumbs"><a href="@Url.Action("Dashboard", "Home")">Dashboard</a><span>/</span>Employee Profile View</div>
+    <h1 class="ep-h1">Employee Profile View</h1>
+
+    <div class="ep-search">
+        <div>
+            <label for="txt_empid">Employee ID</label>
+            <input type="text" maxlength="6" id="txt_empid" autocomplete="off" placeholder="Enter Employee ID" inputmode="numeric" />
+        </div>
+        <button type="button" class="ep-btn" id="btn_search">SEARCH</button>
+    </div>
+
+    <div id="epLoader"><i></i>Loading employee details...</div>
+    <div id="epSections"></div>
+</div>
+
+@section Scripts {
+    <script src="@Url.Content("~/js/empprofile-common.js")"></script>
+    <script>
+    (function () {
+        // ---------- CONFIG ----------
+        const GET_URL  = '@Url.Action("getAPIData", "EmpProfile")';
+        const HOME_URL = '@Url.Action("Dashboard", "Home")';
+
+        // flags from PROC_HRMS_EMP_PROFILE_MVC (sent as flag^empid, the controller adds the session user)
+        const F = {
+            access: '29', personal: '70',
+            salary: '69', bank: '68', org: '71', edu: '72', tfr: '118', prom: '119', train: '120',
+            course: '121', disc: '122', ref: '211', status: '233', staff: '236', leave: '201',
+            famocc: '4', bldspo: '5', penalty: '1', irreg: '2', rdfd: '3', termination: '6',
+            cust: '7', caution: '8', watch: '13'
+        };
+
+        // report pages (open in a new tab; the server re-checks access)
+        const REPORT = {
+            leave:      '@Url.Action("Leave_Report", "EmpProfile")',
+            authorized: '@Url.Action("Penalty_Authorized", "EmpProfile")',
+            shortly:    '@Url.Action("Penalty_Short", "EmpProfile")',
+            cust:       '@Url.Action("Cust_Complaints", "EmpProfile")'
+        };
+
+        // ---------- SECTIONS ----------
+        // kv  = label/value cards built from the single flag-70 row by column position
+        // api = a table (or kv when kv:true) straight from an API flag
+        const SECTIONS = [
+            { id: 'status', title: 'Employment Status', type: 'api', flag: F.status, kv: true, hideIfEmpty: true },
+            { id: 'personal', title: 'Personal Details', type: 'kv', fields: [
+                ['Gender', 7], ['Marital Status', 8], ['Date of Birth', 9], ['Contact No', 10], ['Email ID', 11],
+                ['Aadhar No', 19], ['PAN No', 20], ['UAN No', 21], ['PF Wage', 22], ['ESI No', 28], ['Blood Group', 30] ] },
+            { id: 'emerg', title: 'Emergency Contacts', type: 'kv', fields: [
+                ['Father Name', 15], ['Residency Phone Number', 16], ['Contact Number', 17] ] },
+            { id: 'perm', title: 'Permanent Address', type: 'kv', half: true, fields: [
+                ['Address', 12, true], ['Pincode', 13], ['Post Office', 14], ['Residence', 29] ] },
+            { id: 'pres', title: 'Present Address', type: 'kv', half: true, fields: [
+                ['Address', 24, true], ['Pincode', 25], ['Post Office', 26], ['Residence', 27] ] },
+            { id: 'famocc', title: 'Family Members Occupation', type: 'api', flag: F.famocc },
+            { id: 'bldspo', title: 'Blood Relative & Spouse', type: 'api', flag: F.bldspo },
+            { id: 'salary', title: 'Salary Details', type: 'api', flag: F.salary, exGratia: true },
+            { id: 'bank', title: 'Bank Details', type: 'api', flag: F.bank },
+            { id: 'staff', title: 'Staff Account Balance', type: 'api', flag: F.staff },
+            { id: 'rdfd', title: 'RD / FD Details', type: 'api', flag: F.rdfd },
+            { id: 'org', title: 'Previous Employment', type: 'api', flag: F.org },
+            { id: 'edu', title: 'Education Details', type: 'api', flag: F.edu },
+            { id: 'tfr', title: 'Transfer Details', type: 'api', flag: F.tfr },
+            { id: 'prom', title: 'Promotion Details', type: 'api', flag: F.prom },
+            { id: 'train', title: 'Training Details', type: 'api', flag: F.train },
+            { id: 'course', title: 'Course Details', type: 'api', flag: F.course },
+            { id: 'disc', title: 'Disciplinary Details', type: 'api', flag: F.disc },
+            { id: 'ref', title: 'Reference Details', type: 'api', flag: F.ref },
+            { id: 'cust', title: 'Customer Complaints Resolution', type: 'api', flag: F.cust, extraView: 'cust' },
+            { id: 'leave', title: 'Leave Report', type: 'api', flag: F.leave, btn: { 7: 'leave' } },
+            { id: 'irreg', title: 'Irregularities Report', type: 'api', flag: F.irreg },
+            { id: 'penalty', title: 'Penalty Report', type: 'api', flag: F.penalty, btn: { 4: 'authorized', 5: 'shortly' } },
+            { id: 'termination', title: 'Termination Details', type: 'api', flag: F.termination },
+            { id: 'caution', title: 'Caution Details', type: 'api', flag: F.caution, longText: true },
+            { id: 'watch', title: 'Watch List Details', type: 'api', flag: F.watch, longText: true }
+        ];
+
+        // ---------- HELPERS ----------
+        const $sections = document.getElementById('epSections');
+        const $loader = document.getElementById('epLoader');
+        const $btn = document.getElementById('btn_search');
+        let empId = '';
+
+        const { esc, blank } = window.EP;
+        const pretty = k => String(k).replace(/_/g, ' ');
+        const callApi = (flag, indata) => window.EP.callApi(GET_URL, flag, indata);
+
+        const kvValue = v => blank(v) ? '<span class="ep-v empty">—</span>' : '<span class="ep-v">' + esc(v) + '</span>';
+
+        function kvHtml(pairs) {
+            return '<div class="ep-kv">' + pairs.map(p =>
+                '<div class="ep-kv-item' + (p[2] ? ' wide' : '') + '"><span class="ep-k">' + esc(p[0]) + '</span>' + kvValue(p[1]) + '</div>'
+            ).join('') + '</div>';
+        }
+
+        function btnHtml(kind, id) {
+            return '<button type="button" class="ep-vbtn" data-kind="' + kind + '" data-id="' + esc(id) + '">View</button>';
+        }
+
+        function tableHtml(s, rows) {
+            const hide = s.hide || [];
+            const cols = Object.keys(rows[0]).filter((c, i) => !hide.includes(i));
+            let h = '<div class="ep-tw"><table class="ep-t"><thead><tr>';
+            cols.forEach(c => h += '<th>' + esc(pretty(c)) + '</th>');
+            if (s.extraView) h += '<th>View</th>';
+            h += '</tr></thead><tbody>';
+            rows.forEach((r, ri) => {
+                h += '<tr>';
+                Object.values(r).forEach((v, ci) => {
+                    if (hide.includes(ci)) return;
+                    if (s.btn && s.btn[ci]) {
+                        h += '<td>' + (blank(v) ? '<span class="empty">—</span>' : btnHtml(s.btn[ci], v)) + '</td>';
+                    } else if (s.longText && String(v ?? '').length > 100) {
+                        const id = s.id + '_' + ri + '_' + ci;
+                        h += '<td style="max-width:420px;word-wrap:break-word;">' +
+                             '<span id="' + id + '_short">' + esc(String(v).substring(0, 60)) + '… </span>' +
+                             '<span id="' + id + '_full" style="display:none;">' + esc(v) + ' </span>' +
+                             '<a class="ep-link" data-toggle-id="' + id + '">Read more</a></td>';
+                    } else {
+                        h += '<td' + (blank(v) ? ' class="empty">—' : '>' + esc(v)) + '</td>';
+                    }
+                });
+                if (s.extraView) h += '<td>' + btnHtml(s.extraView, '') + '</td>';
+                h += '</tr>';
+            });
+            h += '</tbody></table></div>';
+
+            if (s.exGratia) {
+                const has = rows.some(r => String(Object.values(r)[0] ?? '').trim().replace(/[-_ ]/g, '').toLowerCase() === 'exgratia');
+                if (has) h += '<div class="ep-note">Ex Gratia will be paid only for the live employees during Bonus/Ex Gratia release time, even if it is a part of CTC.</div>';
+            }
+            return h;
+        }
+
+        function shell(s) {
+            return '<section class="ep-card' + (s.half ? ' half' : '') + '" id="sec_' + s.id + '">' +
+                   '<header class="ep-card-h" data-card="' + s.id + '"><h4>' + esc(s.title) + '</h4>' +
+                   '<span class="ep-badge" id="cnt_' + s.id + '"></span><i class="ep-chev"></i></header>' +
+                   '<div class="ep-card-b" id="body_' + s.id + '"><div class="ep-muted">Loading…</div></div></section>';
+        }
+
+        function profileHtml(v) {
+            const name = String(v[1] ?? '').trim();
+            const initials = name.split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0]).join('').toUpperCase() || '?';
+            const chips = [v[23], v[31]].filter(x => !blank(x)).map(x => '<span class="ep-chip">' + esc(x) + '</span>').join('');
+            const g = (l, x) => '<div><b>' + l + '</b>' + (blank(x) ? '—' : esc(x)) + '</div>';
+            return '<div class="ep-profile"><div class="ep-avatar">' + esc(initials) + '</div>' +
+                   '<div><div class="ep-pname">' + esc(name) + '</div>' +
+                   '<div class="ep-psub">' + esc(v[4] ?? '') + (blank(v[6]) ? '' : ' · ' + esc(v[6])) + '</div>' +
+                   '<div class="ep-chips"><span class="ep-chip">Emp Code ' + esc(v[0] ?? '') + '</span>' + chips + '</div></div>' +
+                   '<div class="ep-pgrid">' + g('Department', v[3]) + g('Branch', v[5]) + g('Date of Join', v[2]) + g('Post', v[6]) + '</div></div>';
+        }
+
+        // ---------- MAIN ----------
+        async function checkAccess() {
+            try {
+                const dq = await callApi(F.access, '');
+                if (dq && dq.length && String(Object.values(dq[0])[0]) === '333') {
+                    alert('You have no authorization to view this page');
+                    window.location = HOME_URL;
+                }
+            } catch (e) { /* the API enforces this too */ }
+        }
+
+        async function search() {
+            empId = document.getElementById('txt_empid').value.trim();
+            if (!/^[0-9]{1,6}$/.test(empId)) {
+                alert('Invalid Employee ID. Only numbers up to 6 digits allowed.');
+                return;
+            }
+            $sections.innerHTML = '';
+            $loader.style.display = 'block';
+            $btn.disabled = true;
+
+            let personal;
+            try { personal = await callApi(F.personal, empId); }
+            catch (e) { $loader.style.display = 'none'; $btn.disabled = false; alert('Unable to load employee details.'); return; }
+            $loader.style.display = 'none';
+            $btn.disabled = false;
+
+            const first = personal && personal.length ? Object.values(personal[0])[0] : null;
+            if (first === '111' || first === '222') { alert('You are not authorized to view this Employee.'); return; }
+            if (!personal || !personal.length) { alert('No employee found for this ID.'); return; }
+
+            const vals = Object.values(personal[0]);
+            if (vals.length < 32) console.warn('Flag 70 returned ' + vals.length + ' values (expected 32). Duplicate column names in the proc select get merged - alias them.');
+
+            $sections.innerHTML = profileHtml(vals) + SECTIONS.map(shell).join('');
+
+            SECTIONS.filter(s => s.type === 'kv').forEach(s => {
+                document.getElementById('body_' + s.id).innerHTML = kvHtml(s.fields.map(f => [f[0], vals[f[1]], f[2]]));
+            });
+
+            SECTIONS.filter(s => s.type === 'api').forEach(async s => {
+                const box = document.getElementById('body_' + s.id);
+                const cnt = document.getElementById('cnt_' + s.id);
+                try {
+                    const rows = await callApi(s.flag, empId);
+                    if (!rows || !rows.length) {
+                        if (s.hideIfEmpty) { document.getElementById('sec_' + s.id).remove(); return; }
+                        box.innerHTML = '<div class="ep-muted">No records found</div>';
+                        return;
+                    }
+                    if (s.kv) { box.innerHTML = kvHtml(Object.entries(rows[0]).map(e => [pretty(e[0]), e[1]])); return; }
+                    cnt.textContent = rows.length;
+                    box.innerHTML = tableHtml(s, rows);
+                } catch (e) {
+                    box.innerHTML = '<div class="ep-muted">Unable to load this section</div>';
+                }
+            });
+        }
+
+        // ---------- CLICKS ----------
+        $sections.addEventListener('click', function (ev) {
+            const t = ev.target;
+
+            const head = t.closest('[data-card]');
+            if (head && !t.closest('button, a')) {
+                document.getElementById('sec_' + head.dataset.card).classList.toggle('collapsed');
+                return;
+            }
+            if (t.dataset && t.dataset.toggleId) {
+                const sh = document.getElementById(t.dataset.toggleId + '_short');
+                const fu = document.getElementById(t.dataset.toggleId + '_full');
+                const showFull = fu.style.display === 'none';
+                fu.style.display = showFull ? 'inline' : 'none';
+                sh.style.display = showFull ? 'none' : 'inline';
+                t.textContent = showFull ? 'Show less' : 'Read more';
+                return;
+            }
+            if (!t.dataset || !t.dataset.kind) return;
+            const enc = encodeURIComponent;
+            const id = t.dataset.id;   // leave / penalty: "01-Apr-2026~31-Mar-2027"
+            switch (t.dataset.kind) {
+                case 'leave':      window.open(REPORT.leave + '?emp=' + enc(empId + '~' + id), '_blank'); break;
+                case 'authorized': window.open(REPORT.authorized + '?emp=' + enc(empId + '~' + id), '_blank'); break;
+                case 'shortly':    window.open(REPORT.shortly + '?emp=' + enc(empId + '~' + id), '_blank'); break;
+                case 'cust':       window.open(REPORT.cust + '?emp=' + enc(empId), '_blank'); break;
+            }
+        });
+
+        $btn.addEventListener('click', search);
+        document.getElementById('txt_empid').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); search(); return; }
+            if (!/[0-9]/.test(e.key)) e.preventDefault();   // digits only
+        });
+
+        checkAccess();
+    })();
+    </script>
+}
