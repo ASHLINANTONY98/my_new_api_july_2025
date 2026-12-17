@@ -1,0 +1,81 @@
+/* Print rules for the Employee Profile pages (loaded with media="print").
+   The classes ep-print-hide / ep-print-reset are added by EP.initPrint() just before printing. */
+
+body { background: #fff !important; }
+
+/* everything around the report (menu, header, other blocks) */
+.ep-print-hide { display: none !important; }
+
+/* the containers that hold the report: no fixed width, scroll, offset or height */
+.ep-print-reset {
+    display: block !important;
+    position: static !important;
+    float: none !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    transform: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+}
+
+.no-print, .ep-search, .ep-crumbs, .ep-h1, .ep-chev, .ep-link, .ep-vbtn, .ep-empty { display: none !important; }
+
+/* print header on the profile page: logo, title and Date & Time (same idea as the report pages) */
+.ep-printhead {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #999;
+}
+.ep-printhead img { height: 46px; }
+.ep-printtitle { text-align: center; }
+.ep-printapp { font-size: 11px; letter-spacing: 1px; color: #555; }
+.ep-printname { font-family: 'Times New Roman', serif; font-size: 18pt; font-weight: bold; }
+.ep-printtime { font-size: 11px; text-align: right; min-width: 170px; }
+
+/* ---- report pages ---- */
+.rp-wrap { overflow: visible !important; }
+.rp-sheet { border: 0 !important; box-shadow: none !important; }
+
+/* ---- Employee Profile page ---- */
+#epSections { display: block !important; }
+
+.ep-card {
+    display: block;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: 1px solid #bbb;
+    margin: 0 0 10px;
+    break-inside: auto;
+    page-break-inside: auto;
+}
+.ep-card-h { break-after: avoid; page-break-after: avoid; padding: 6px 12px !important; }
+.ep-card-b { padding: 8px 12px !important; }
+.ep-card-kv { break-inside: avoid; page-break-inside: avoid; }   /* small label/value cards stay in one piece */
+.ep-card.collapsed .ep-card-b { display: block !important; }
+
+.ep-profile, .ep-card-h, .ep-t th, .ep-badge {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+.ep-profile { break-inside: avoid; page-break-inside: avoid; margin-bottom: 10px; padding: 12px 16px; }
+
+.ep-tw { overflow: visible !important; margin: 0 !important; padding: 0 !important; }
+.ep-t { font-size: 10px; }
+.ep-t th, .ep-t td { padding: 4px 8px; }
+.ep-t thead { display: table-header-group; }   /* heading row repeats on every page */
+.ep-t tr { break-inside: avoid; page-break-inside: avoid; }
+
+/* long texts (Caution / Watch list): show the whole text on paper */
+[id$="_short"] { display: none !important; }
+[id$="_full"] { display: inline !important; }
+
+.ep-kv { grid-template-columns: repeat(4, 1fr); }
