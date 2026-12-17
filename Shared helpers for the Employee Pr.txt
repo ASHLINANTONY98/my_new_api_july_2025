@@ -1,0 +1,873 @@
+Skip to main content
+
+
+Favorite projects
+Assigned issues
+Portfolios
+Explore
+
+
+
+
+174
+
+
+
+
+MNP-GH-411531
+Issues
+
+MANAPPURAM FINANCE LTD
+0
+Manappuram Finance Limited
+0
+ModernHrmsApp
+0
+Issues
+Issues
+
+)
+294 – 411531
+
+
+
+
+1 analysis warning
+
+
+
+
+No top issues
+
+Open issues
+
+All issues
+
+
+3
+
+Sort by
+Priority
+
+
+
+󿼳
+Status
+Open
+
+
+Status
+Confirmed
+
+
+Period
+New code
+
+
+
+Clear filters
+34 issues
+
+
+34 results found
+
+AppSuiteMVC/Controllers/EmpProfileController.cs
+
+
+The Cyclomatic Complexity of this method is 13 which is greater than 10 authorized.
+
+Adaptability
+Maintainability
+
+
+4
+High
+
+brain-overload
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L91
+10min effort
+6 minutes ago
+
+
+Add curly braces around the nested statement(s) in this 'if' block.
+
+Intentionality
+Maintainability
+
+
+4
+High
+
+pitfall
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L94
+2min effort
+6 minutes ago
+
+
+Add curly braces around the nested statement(s) in this 'if' block.
+
+Intentionality
+Maintainability
+
+
+4
+High
+
+pitfall
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L95
+2min effort
+6 minutes ago
+
+
+Add curly braces around the nested statement(s) in this 'if' block.
+
+Intentionality
+Maintainability
+
+
+4
+High
+
+pitfall
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L102
+2min effort
+6 minutes ago
+
+
+Add curly braces around the nested statement(s) in this 'if' block.
+
+Intentionality
+Maintainability
+
+
+4
+High
+
+pitfall
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L107
+2min effort
+6 minutes ago
+
+
+Add curly braces around the nested statement(s) in this 'if' block.
+
+Intentionality
+Maintainability
+
+
+4
+High
+
+pitfall
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L119
+2min effort
+6 minutes ago
+
+
+Add curly braces around the nested statement(s) in this 'if' block.
+
+Intentionality
+Maintainability
+
+
+4
+High
+
+pitfall
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L141
+2min effort
+6 minutes ago
+
+
+Add curly braces around the nested statement(s) in this 'if' block.
+
+Intentionality
+Maintainability
+
+
+4
+High
+
+pitfall
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L175
+2min effort
+6 minutes ago
+
+
+Add curly braces around the nested statement(s) in this 'if' block.
+
+Intentionality
+Maintainability
+
+
+4
+High
+
+pitfall
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L176
+2min effort
+6 minutes ago
+
+
+Add curly braces around the nested statement(s) in this 'if' block.
+
+Intentionality
+Maintainability
+
+
+4
+High
+
+pitfall
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L197
+2min effort
+6 minutes ago
+
+
+Add curly braces around the nested statement(s) in this 'if' block.
+
+Intentionality
+Maintainability
+
+
+4
+High
+
+pitfall
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L198
+2min effort
+6 minutes ago
+
+
+Reformat the code to have only one statement per line.
+
+Consistency
+Maintainability
+
+
+2
+Medium
+
+convention
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L94
+1min effort
+6 minutes ago
+
+
+Reformat the code to have only one statement per line.
+
+Consistency
+Maintainability
+
+
+2
+Medium
+
+convention
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L102
+1min effort
+6 minutes ago
+
+
+Reformat the code to have only one statement per line.
+
+Consistency
+Maintainability
+
+
+2
+Medium
+
+convention
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L107
+1min effort
+6 minutes ago
+
+
+Assign this magic number '403' to a well-named variable or constant, and use that instead.
+
+Intentionality
+Maintainability
+
+
+2
+Medium
+
+brain-overload
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L107
+5min effort
+6 minutes ago
+
+
+Prefer using "DateTimeOffset" instead of "DateTime"
+
+Consistency
+Maintainability
+
+
+2
+Medium
+
+No tags
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L109
+10min effort
+6 minutes ago
+
+
+Use a testable (date) time provider instead.
+
+Adaptability
+Maintainability
+
+
+2
+Medium
+
+No tags
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L109
+20min effort
+6 minutes ago
+
+
+Reformat the code to have only one statement per line.
+
+Consistency
+Maintainability
+
+
+2
+Medium
+
+convention
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L141
+1min effort
+6 minutes ago
+
+
+Reformat the code to have only one statement per line.
+
+Consistency
+Maintainability
+
+
+2
+Medium
+
+convention
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L175
+1min effort
+6 minutes ago
+
+
+Reformat the code to have only one statement per line.
+
+Consistency
+Maintainability
+
+
+2
+Medium
+
+convention
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L176
+1min effort
+6 minutes ago
+
+
+Reformat the code to have only one statement per line.
+
+Consistency
+Maintainability
+
+
+2
+Medium
+
+convention
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L197
+1min effort
+6 minutes ago
+
+
+Prefer using "DateTimeOffset" instead of "DateTime"
+
+Consistency
+Maintainability
+
+
+2
+Medium
+
+No tags
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L198
+10min effort
+6 minutes ago
+
+
+Use a testable (date) time provider instead.
+
+Adaptability
+Maintainability
+
+
+2
+Medium
+
+No tags
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L198
+20min effort
+6 minutes ago
+
+
+Reformat the code to have only one statement per line.
+
+Consistency
+Maintainability
+
+
+2
+Medium
+
+convention
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L198
+1min effort
+6 minutes ago
+
+
+Assign this magic number '4' to a well-named variable or constant, and use that instead.
+
+Intentionality
+Maintainability
+
+
+2
+Medium
+
+brain-overload
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L198
+5min effort
+6 minutes ago
+
+
+Assign this magic number '5' to a well-named variable or constant, and use that instead.
+
+Intentionality
+Maintainability
+
+
+2
+Medium
+
+brain-overload
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L198
+5min effort
+6 minutes ago
+
+
+Assign this magic number '2' to a well-named variable or constant, and use that instead.
+
+Intentionality
+Maintainability
+
+
+2
+Medium
+
+brain-overload
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L199
+5min effort
+6 minutes ago
+
+
+Assign this magic number '3' to a well-named variable or constant, and use that instead.
+
+Intentionality
+Maintainability
+
+
+2
+Medium
+
+brain-overload
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L199
+5min effort
+6 minutes ago
+
+
+Define a constant instead of using this literal 'UserId' 5 times.
+
+Adaptability
+Maintainability
+
+
+3
+Low
+
+design
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L93
+4min effort
+6 minutes ago
+
+
+Declare 'to' in a separate statement.
+
+Consistency
+Maintainability
+
+
+3
+Low
+
+convention
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L98
+2min effort
+6 minutes ago
+
+
+Rename method 'getReportData' to match pascal case naming rules, consider using 'GetReportData'.
+
+Consistency
+Maintainability
+
+
+3
+Low
+
+convention
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L170
+5min effort
+6 minutes ago
+
+
+Catch a list of specific exception subtype or use exception filters instead.
+
+Intentionality
+Maintainability
+
+
+3
+Low
+
+cwe
+error-handling
++
+
+
+Open
+
+Not assigned
+
+L182
+15min effort
+6 minutes ago
+
+
+Catch a list of specific exception subtype or use exception filters instead.
+
+Intentionality
+Maintainability
+
+
+3
+Low
+
+cwe
+error-handling
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L202
+15min effort
+6 minutes ago
+AppSuiteMVC/wwwroot/js/empprofile-common.js
+
+
+Prefer using an optional chain expression instead, as it's more concise and easier to read.
+
+Intentionality
+Maintainability
+
+
+3
+Low
+
+editable-source
+es2020
+...
++
+
+
+Open
+
+MNP-GH-411531
+MNP-GH-411531
+
+L137
+5min effort
+6 minutes ago
+34 of 34 shown
+
+© 2018-2026 SonarSource Sàrl. All rights reserved.
+Terms
+Pricing
+Privacy
+Cookie Policy
+Security
+Community
+Documentation
+Contact us
+Status
+About
